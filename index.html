@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề cương ôn tập Nghiên cứu Marketing — Đo lường, Bảng hỏi & Chọn mẫu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#ffffff; --ink:#1c2230; --muted:#5d6678; --line:#e4dfd3;
+  --c5:#3f46c8; --c5-soft:#eceefe; --c6:#b2541a; --c6-soft:#fcefe5;
+  --key:#0f766e; --key-soft:#e8f5f2; --tip:#a16207; --tip-soft:#fdf6e3;
+  --ex-soft:#f1f4f9; --add:#7c3aed; --add-soft:#f3efff;
+  --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.04),0 6px 24px rgba(28,34,48,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--c5),var(--key),var(--c6));z-index:50}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:#fbfaf7;border-right:1px solid var(--line);padding:22px 18px 40px}
+main{padding:36px clamp(18px,4vw,64px) 80px;max-width:1040px}
+
+/* ---------- Sidebar ---------- */
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--c5),var(--key));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand b{display:block;font-size:15px;line-height:1.3}
+.brand small{color:var(--muted);font-size:12.5px}
+.search{position:relative;margin:6px 0 14px}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--key);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.toc-group{margin-top:14px}
+.toc-group h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toc-group h4 .dot{width:8px;height:8px;border-radius:50%}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;padding:6px 8px;border-radius:8px;text-decoration:none;font-size:13.5px;line-height:1.45;color:#323a4b}
+.toc a:hover{background:#f0ede5}
+.toc a .n{flex:0 0 26px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#efece4;color:var(--muted)}
+.toc a.active{background:#fff;box-shadow:var(--shadow);color:var(--ink);font-weight:600}
+.toc a.active .n{color:#fff}
+.toc a.active[data-ch="5"] .n{background:var(--c5)}
+.toc a.active[data-ch="6"] .n{background:var(--c6)}
+.toc li.hidden{display:none}
+.toc-empty{display:none;font-size:13px;color:var(--muted);padding:8px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px clamp(20px,3vw,40px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--key-soft),transparent 70%)}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--key)}
+.hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0 0 18px;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fcfbf8}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--muted);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em;vertical-align:middle}
+.chip.slide{background:var(--key-soft);color:var(--key)}
+.chip.add{background:var(--add-soft);color:var(--add)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:#cfc8b8}
+.btn.on{background:var(--key);color:#fff;border-color:var(--key)}
+
+/* ---------- Chapter banner ---------- */
+.chapter{margin:48px 0 18px;display:flex;align-items:center;gap:14px}
+.chapter .badge{font-weight:800;font-size:13px;color:#fff;padding:6px 12px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.chapter h2{margin:0;font-size:22px}
+.chapter.c5 .badge{background:var(--c5)} .chapter.c6 .badge{background:var(--c6)}
+
+/* ---------- Question card ---------- */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px clamp(18px,3vw,34px);margin:0 0 22px;position:relative}
+.q:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0}
+.q[data-ch="5"]:before{background:var(--c5)} .q[data-ch="6"]:before{background:var(--c6)}
+.q-head{display:flex;gap:14px;align-items:flex-start}
+.q-num{flex:0 0 auto;font-weight:800;font-size:13px;padding:5px 10px;border-radius:9px;white-space:nowrap}
+.q[data-ch="5"] .q-num{background:var(--c5-soft);color:var(--c5)}
+.q[data-ch="6"] .q-num{background:var(--c6-soft);color:var(--c6)}
+.q h3{margin:0;font-size:18.5px;line-height:1.5;font-weight:700}
+.q h4{font-size:16px;margin:22px 0 8px;color:#222a3a}
+.q h5{font-size:15px;margin:16px 0 6px}
+.q p{margin:8px 0}
+.q ul,.q ol{margin:8px 0;padding-left:22px}
+.q li{margin:4px 0}
+.q li::marker{color:var(--muted)}
+.see{font-size:13.5px;color:var(--muted);margin-top:4px}
+.see a{color:var(--key);font-weight:600;text-decoration:none}
+.see a:hover{text-decoration:underline}
+
+.key{background:var(--key-soft);border:1px solid #cfe7e1;border-radius:12px;padding:14px 18px;margin:18px 0 6px}
+.key .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--key);display:flex;align-items:center;gap:6px}
+.key ul{margin:6px 0 0}
+.key li{margin:3px 0}
+
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.box .lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.ex{background:var(--ex-soft);border-left:4px solid #8aa0c2}
+.ex .lbl{color:#4b6185}
+.tip{background:var(--tip-soft);border-left:4px solid #e0b34a}
+.tip .lbl{color:var(--tip)}
+.addbox{background:var(--add-soft);border-left:4px solid #b9a1f5}
+.addbox .lbl{color:var(--add)}
+
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#f4f1ea;font-weight:700;font-size:13.5px}
+tr:last-child td{border-bottom:none}
+td+td,th+th{border-left:1px solid var(--line)}
+.tbl-wrap{overflow-x:auto}
+.good{color:#0f766e;font-weight:600} .bad{color:#b42318;font-weight:600}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fdfcfa}
+.card h5{margin:0 0 6px}
+.card.pro h5{color:#0f766e} .card.con h5{color:#b42318}
+.card ul{margin:0;padding-left:20px}
+
+/* flow steps */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.flow .st{flex:1 1 140px;background:#fdfcfa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative;font-size:14px}
+.flow .st b{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.flow.c6 .st{border-top:3px solid var(--c6)}
+.flow.c5 .st{border-top:3px solid var(--c5)}
+
+/* scale ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;align-items:end}
+.ladder div{border-radius:10px;padding:10px;color:#fff;font-size:13.5px;line-height:1.4}
+.ladder div b{display:block;font-size:14.5px}
+.l1{background:#8e95e6;min-height:70px}.l2{background:#6870dc;min-height:95px}.l3{background:#4b52cf;min-height:120px}.l4{background:#30369f;min-height:145px}
+
+/* mindak demo */
+.mindak{display:grid;grid-template-columns:70px 1fr 70px;gap:6px 10px;align-items:center;max-width:460px;margin:12px 0;font-size:14px}
+.mindak .pts{display:flex;justify-content:space-between}
+.mindak .pts span{width:28px;height:28px;border-radius:50%;border:1.5px solid #b8bfd0;display:grid;place-items:center;font-size:12.5px;color:var(--muted)}
+.mindak .pts span.sel{background:var(--c5);border-color:var(--c5);color:#fff}
+.mindak .r{text-align:right}
+
+/* systematic grid */
+.sysgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0;max-width:620px}
+.sysgrid span{aspect-ratio:1;border-radius:4px;background:#efebe2;font-size:10px;display:grid;place-items:center;color:#8a8577}
+.sysgrid span.pick{background:var(--c6);color:#fff;font-weight:700}
+
+/* tree */
+.tree{margin:14px 0;display:grid;gap:8px}
+.tree .lv{display:flex;align-items:center;gap:12px}
+.tree .lv .tag{flex:0 0 120px;font-size:12px;font-weight:700;color:var(--c6);text-transform:uppercase;letter-spacing:.04em}
+.tree .lv .bar{flex:1;background:var(--c6-soft);border:1px solid #f2d3bd;border-radius:10px;padding:8px 12px;font-size:14px}
+
+/* checkbox giả lập phương án trả lời trong phiếu khảo sát */
+.cb{display:inline-block;width:.95em;height:.95em;border:1.6px solid #7d8597;border-radius:3px;background:#fff;vertical-align:-.12em;margin:0 .3em 0 .15em}
+td>.cb:only-child{margin:0}
+.rs-clone{display:none} /* bản sao ô gộp dòng, chỉ hiện ở dạng thẻ trên mobile */
+figure{margin:16px 0}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:19px;background:#fbfaf6;border:1px dashed #d8d1c0;border-radius:10px;padding:10px 16px;display:inline-block;margin:6px 0}
+
+/* quick mode */
+body.quick .detail{display:none}
+body.quick .key{margin-bottom:0}
+
+/* misc */
+#toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+.topbar,.backdrop,.side-close{display:none}
+.sources{font-size:14px;color:var(--muted)}
+.sources a{color:var(--key)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  html{scroll-padding-top:70px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{max-width:100%;min-width:0}
+
+  /* Thanh công cụ trên cùng */
+  .topbar{display:flex;position:sticky;top:0;z-index:30;height:56px;align-items:center;gap:6px;padding:0 8px;
+    background:rgba(251,250,247,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .tb-btn{flex:0 0 44px;height:44px;border:none;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tb-btn:active{background:#ece8de}
+  .tb-title{flex:1;min-width:0;line-height:1.25;text-align:center}
+  .tb-title b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-title span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Ngăn kéo mục lục */
+  aside{position:fixed;inset:0 auto 0 0;height:100%;width:min(340px,86vw);z-index:40;transform:translateX(-105%);transition:transform .28s ease;
+    box-shadow:0 0 40px rgba(0,0,0,.18);padding:0 14px calc(30px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  aside.open{transform:none}
+  .backdrop{display:block;position:fixed;inset:0;z-index:35;background:rgba(20,24,34,.42);opacity:0;pointer-events:none;transition:opacity .28s}
+  .backdrop.show{opacity:1;pointer-events:auto}
+  body.drawer-open{overflow:hidden}
+  .side-head{position:sticky;top:0;z-index:2;background:#fbfaf7;margin:0 -14px 4px;padding:14px 14px 4px;border-bottom:1px solid var(--line)}
+  .brand{margin-bottom:10px}
+  .side-close{display:grid;margin-left:auto;flex:0 0 40px;width:40px;height:40px;border:none;border-radius:10px;background:#efece4;place-items:center;cursor:pointer;color:var(--ink)}
+  .search{margin:0 0 10px}
+  .search input{font-size:16px;padding:12px 12px 12px 38px} /* 16px để iOS không tự phóng to */
+  .toc a{padding:10px 8px;font-size:15.5px}
+  .toc a .n{flex-basis:28px;height:24px;font-size:12.5px}
+  .toc-group h4{font-size:12.5px}
+
+  /* Nội dung: chữ lớn hơn để dễ đọc trên điện thoại */
+  body{font-size:17px;line-height:1.72}
+  .hero p{font-size:16.5px}
+  .see{font-size:15px}
+  .chip{font-size:12px}
+  figcaption{font-size:14px}
+  .flow .st{font-size:15.5px}
+  .flow .st b{font-size:12.5px}
+  .tree .lv .bar{font-size:16px}
+  .ladder div{font-size:14.5px}
+  .ladder div b{font-size:15.5px}
+  .key .lbl,.box .lbl{font-size:12.5px}
+  .q li{margin:6px 0}
+  main{padding:16px 12px 90px}
+  .hero{padding:22px 18px;border-radius:16px}
+  .hero h1{font-size:24px}
+  .stats{gap:8px}
+  .stat{flex:1 1 0;padding:8px 10px}
+  .controls .btn{flex:1 1 100%;justify-content:center;padding:12px}
+  .chapter{margin:32px 4px 14px}
+  .chapter h2{font-size:18px}
+  .q{padding:18px 16px;margin-bottom:16px;border-radius:12px}
+  .q:before{top:18px;bottom:auto;height:28px}
+  .q-head{flex-direction:column;gap:8px}
+  .q h3{font-size:18.5px;line-height:1.5}
+  .q h4{font-size:17.5px}
+  .q h5{font-size:16.5px}
+  .key{padding:14px 16px}
+  .box{padding:12px 14px;font-size:16px}
+  .q ul,.q ol{padding-left:22px}
+  .card{padding:12px 14px}
+
+  /* Bảng → dạng thẻ: mỗi dòng là một thẻ, các ô xếp dọc kèm nhãn cột */
+  .tbl-wrap{-webkit-overflow-scrolling:touch}
+  table.cards{border:none;border-radius:0;overflow:visible;background:transparent;font-size:16px;margin:12px 0}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards tr.head-row{display:none}
+  table.cards tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 14px 8px;margin-bottom:10px;box-shadow:0 1px 2px rgba(28,34,48,.04)}
+  table.cards td{border:none!important;padding:8px 0 4px}
+  table.cards td+td{border-top:1px dashed #e9e4d8!important}
+  table.cards td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  table.cards td[data-label=""]::before,table.cards td.row-title::before{display:none}
+  table.cards td.row-title{font-weight:700;font-size:17px;color:var(--ink);padding-top:10px}
+  table.cards td.rs-clone{display:block}
+  table.cards td.row-group{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c5);padding:10px 0 0}
+  table.cards td.row-group::before{display:none}
+  table.cards td.row-group b{font-weight:800}
+  table.cards td.row-group+td.row-title{border-top:none!important;padding-top:2px}
+  table.keep-table td:first-child{min-width:130px}
+  .ex table.cards tr,.addbox table.cards tr{background:rgba(255,255,255,.85)}
+  /* Bảng giữ dạng lưới (vd: bảng Likert) thì cuộn ngang */
+  table.keep-table{font-size:15px;min-width:560px}
+  table.keep-table th,table.keep-table td{padding:9px 10px}
+  .formula{font-size:16px;padding:8px 12px}
+  .two{grid-template-columns:1fr}
+  .ladder{grid-template-columns:1fr 1fr}
+  .sysgrid{grid-template-columns:repeat(10,1fr)}
+  .tree .lv{flex-direction:column;align-items:stretch;gap:2px}
+  .tree .lv .tag{flex:none}
+  .mindak{grid-template-columns:54px 1fr 54px;gap:8px 6px;font-size:15.5px}
+  .mindak .pts span{width:28px;height:28px}
+  #toTop{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .mindak{grid-template-columns:44px 1fr 44px}
+  .mindak .pts span{width:22px;height:22px;font-size:11px}
+}
+@media print{
+  aside,#toTop,.topbar,.backdrop,.controls,#progress{display:none!important}
+  .layout{display:block} main{max-width:none;padding:0}
+  body{background:#fff;font-size:12.5pt}
+  .q,.hero{box-shadow:none;break-inside:auto}
+  body.quick .detail{display:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+  <button class="tb-btn" id="menuBtn" type="button" aria-label="Mở mục lục" aria-controls="sidebar" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="tb-title"><b>Đề cương NC Marketing</b><span id="tbCur">29 câu · Chương 5 &amp; 6</span></div>
+  <button class="tb-btn" id="searchBtn" type="button" aria-label="Tìm câu hỏi">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+
+<!-- ================= SIDEBAR ================= -->
+<aside id="sidebar">
+  <div class="side-head">
+  <div class="brand">
+    <div class="logo">NC</div>
+    <div><b>Đề cương NC Marketing</b><small>29 câu · Chương 5 &amp; 6</small></div>
+    <button class="side-close" id="sideClose" type="button" aria-label="Đóng mục lục">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="tocSearch" type="search" placeholder="Tìm câu hỏi (vd: phân tầng, Mindak…)" autocomplete="off" enterkeyhint="go">
+  </div>
+  </div>
+  <div class="toc-group">
+    <h4><span class="dot" style="background:var(--c5)"></span>Chương 5 · Đo lường &amp; bảng hỏi</h4>
+    <ul class="toc" id="toc5"></ul>
+  </div>
+  <div class="toc-group">
+    <h4><span class="dot" style="background:var(--c6)"></span>Chương 6 · Chọn mẫu nghiên cứu</h4>
+    <ul class="toc" id="toc6"></ul>
+  </div>
+  <div class="toc-empty" id="tocEmpty">Không tìm thấy câu hỏi phù hợp.</div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main id="top">
+
+<section class="hero">
+  <div class="eyebrow">Đề cương ôn tập · Nghiên cứu Marketing</div>
+  <h1>Đo lường, thiết kế bảng hỏi &amp; chọn mẫu nghiên cứu</h1>
+  <p>Đáp án cho 29 câu hỏi ôn tập. Nội dung chính lấy từ slide bài giảng (Chương 5 và Chương 6), có bổ sung kiến thức từ giáo trình và nguồn trên mạng. Mỗi câu có <b>dàn ý</b> để nhớ nhanh, phần <b>trả lời chi tiết</b>, ví dụ và mẹo làm bài.</p>
+  <div class="stats">
+    <div class="stat"><b>29</b><span>câu hỏi</span></div>
+    <div class="stat"><b>15</b><span>câu Chương 5</span></div>
+    <div class="stat"><b>14</b><span>câu Chương 6</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="chip slide">Slide</span> nội dung theo bài giảng</span>
+    <span><span class="chip add">Bổ sung</span> kiến thức mở rộng (giáo trình, nguồn trên mạng)</span>
+  </div>
+  <div class="controls">
+    <button class="btn" id="quickBtn" type="button">⚡ Chế độ ôn nhanh: chỉ xem dàn ý</button>
+    <button class="btn" type="button" onclick="window.print()">🖨 In / Lưu PDF</button>
+  </div>
+</section>
+
+<!-- ======================= CHƯƠNG 5 ======================= -->
+<div class="chapter c5"><span class="badge">CHƯƠNG 5</span><h2>Đo lường &amp; thiết kế bảng hỏi</h2></div>
+
+<!-- Câu 1 -->
+<section class="q" id="cau-1" data-ch="5" data-short="Khái niệm & ý nghĩa của đo lường">
+  <div class="q-head"><span class="q-num">Câu 1</span><h3>Trình bày khái niệm và ý nghĩa của đo lường trong nghiên cứu marketing. Giải thích đo lường giúp nhà nghiên cứu marketing lượng định và so sánh thái độ như thế nào.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> đo lường là dùng một thang điểm để phân biệt các cấp độ khác nhau của thông tin về một sự vật, hiện tượng.</li>
+    <li><b>Ý nghĩa (3 ý):</b> (1) lượng định chính xác thái độ của một người; (2) so sánh thái độ của nhiều người với nhau; (3) hiểu sự vật cả về định lượng lẫn định tính.</li>
+    <li><b>Cách lượng định và so sánh:</b> chuyển thái độ thành con số trên một thang chung, rồi tính điểm và so sánh điểm giữa các cá nhân, nhóm hoặc thời điểm.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Đo lường</b> là phép dùng một <b>thang điểm</b> nào đó để phân biệt các cấp độ khác nhau của các thông tin về một sự vật hoặc hiện tượng.</p>
+    <p>Đại lượng vật lý được đo bằng m, cm, kg… Nghiên cứu marketing lại cần đo những khái niệm <b>trừu tượng</b> như thái độ, ý thích, ý định, sự trung thành, sự đồng ý, sự hài lòng. Những khái niệm này không đo trực tiếp được nên phải dùng <b>thang đo</b> với các mức độ, ví dụ:</p>
+    <ul>
+      <li>Thích: <i>Rất không thích → Rất thích</i></li>
+      <li>Hài lòng: <i>Rất không hài lòng → Rất hài lòng</i></li>
+      <li>Đồng ý: <i>Rất không đồng ý → Rất đồng ý</i></li>
+    </ul>
+    <div class="addbox box"><span class="lbl">Bổ sung</span>Theo Malhotra, đo lường là việc <b>gán con số hoặc ký hiệu cho các đặc tính của đối tượng theo những quy tắc định trước</b>. Ta đo <i>đặc tính</i> của đối tượng (mức hài lòng của khách hàng), không đo bản thân đối tượng (khách hàng).</div>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide</span>
+      Muốn đo "mức độ hạnh phúc" của một người, phải chia khái niệm này thành nhiều khía cạnh: cảm xúc, thể chất, xã hội, nghề nghiệp, trí tuệ, môi trường, tinh thần. Mỗi khía cạnh lại được đo bằng các phát biểu cụ thể, như "Tôi cảm thấy lạc quan về tương lai", "Tôi cảm thấy tự tin"…<br>
+      Tương tự, <b>thang đo sự trung thành</b> dùng thang Likert 5 mức (1 = Rất không đồng ý … 5 = Rất đồng ý) cho các phát biểu như "Tôi là khách hàng trung thành với thương hiệu này".
+    </div>
+
+    <h4>2. Ý nghĩa của đo lường <span class="chip slide">Slide</span></h4>
+    <ol>
+      <li><b>Lượng định chính xác thái độ</b> của một người về một khía cạnh nào đó.</li>
+      <li><b>So sánh được thái độ</b> của nhiều người với nhau.</li>
+      <li><b>Hiểu sự vật về cả mặt định lượng và định tính.</b></li>
+    </ol>
+    <p class="addbox box"><span class="lbl">Bổ sung</span>Đo lường còn là <b>nền tảng cho phân tích thống kê</b>. Có số liệu thì mới tính được trung bình, kiểm định, tương quan, hồi quy, và từ đó doanh nghiệp ra quyết định marketing dựa trên bằng chứng chứ không theo cảm tính.</p>
+
+    <h4>3. Đo lường giúp lượng định và so sánh thái độ như thế nào?</h4>
+    <ul>
+      <li><b>Lượng định:</b> thái độ là khái niệm vô hình. Thang đo đặt nó lên một dãy mức độ có gán số (1 = Rất không thích … 5 = Rất thích). Câu trả lời "khá thích" trở thành <b>con số 4</b>, cho biết <i>mức độ</i> thái độ chứ không chỉ "thích hay không".</li>
+      <li><b>So sánh:</b> mọi người cùng trả lời trên <b>một thang chung, chuẩn hóa</b>, nên kết quả so sánh được giữa người với người, nhóm khách hàng với nhóm khách hàng, thương hiệu với thương hiệu, trước với sau chiến dịch.</li>
+      <li><b>Định tính và định lượng:</b> đo trên nhiều khía cạnh (giá, chất lượng, phục vụ…) cho biết khách hàng nghĩ gì về <i>từng</i> khía cạnh (định tính) và mạnh yếu đến <i>mức nào</i> (định lượng).</li>
+    </ul>
+    <div class="tbl-wrap"><table>
+      <tr><th>Mức hài lòng với dịch vụ (1–5)</th><th>Nhóm SV</th><th>Nhóm nhân viên VP</th></tr>
+      <tr><td>Tốc độ phục vụ</td><td>4,2</td><td>3,1</td></tr>
+      <tr><td>Giá cả</td><td>3,0</td><td>4,0</td></tr>
+    </table></div>
+    <p class="see">→ Nhờ thang chung, có thể kết luận: sinh viên hài lòng về tốc độ hơn, nhân viên văn phòng hài lòng về giá hơn. <i>(Số liệu minh họa.)</i></p>
+  </div>
+</section>
+
+<!-- Câu 2 -->
+<section class="q" id="cau-2" data-ch="5" data-short="Bốn loại thang đo cơ bản">
+  <div class="q-head"><span class="q-num">Câu 2</span><h3>Phân biệt bốn loại thang đo cơ bản: thang biểu danh, thang thứ tự, thang khoảng cách và thang tỷ lệ. Nêu rõ đặc điểm và phép toán thống kê được sử dụng đối với từng loại.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Biểu danh:</b> chỉ đặt tên hoặc phân loại, không có thứ bậc. Phép toán: đếm, % (mode).</li>
+    <li><b>Thứ tự:</b> phân loại và xếp hạng, nhưng không biết hơn kém bao nhiêu. Phép toán: thêm xếp hạng, trung vị, tương quan thứ tự.</li>
+    <li><b>Khoảng cách:</b> lượng hóa được khoảng cách giữa các mức. Phép toán: thêm trung bình, phương sai, độ lệch chuẩn.</li>
+    <li><b>Tỷ lệ:</b> cấp độ cao nhất, có điểm 0 tuyệt đối, tính được tỷ lệ "gấp mấy lần". Dùng được mọi phép toán.</li>
+    <li>Mỗi cấp độ cao hơn <b>kế thừa</b> toàn bộ tính chất của cấp độ thấp hơn.</li>
+  </ul></div>
+  <div class="detail">
+    <div class="ladder">
+      <div class="l1"><b>Biểu danh</b>Đặt tên</div>
+      <div class="l2"><b>Thứ tự</b>+ Xếp hạng</div>
+      <div class="l3"><b>Khoảng cách</b>+ Đo khoảng</div>
+      <div class="l4"><b>Tỷ lệ</b>+ Điểm 0 thật, tính "gấp bao nhiêu lần"</div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:15%">Thang đo</th><th>Khái niệm &amp; đặc điểm <span class="chip slide">Slide</span></th><th style="width:22%">Ví dụ</th><th style="width:25%">Phép toán thống kê</th></tr>
+      <tr><td><b>a. Biểu danh</b><br>(định danh – Nominal)</td><td>Thang đơn giản nhất, chỉ dùng để <b>gọi tên, phân biệt</b> sự vật này với sự vật khác. Các trạng thái riêng biệt, <b>không có quan hệ thứ bậc</b>. Con số gán vào chỉ là mã, ví dụ Nam = 1, Nữ = 2.</td><td>Có dùng thẻ ATM không? (Có / Không)<br>Giới tính: Nam / Nữ</td><td>Phép <b>đếm</b>, tính <b>tỷ lệ %</b>.<br><span class="chip add">Bổ sung</span> Mode (yếu vị), kiểm định Chi-bình phương.</td></tr>
+      <tr><td><b>b. Thứ tự</b><br>(Ordinal)</td><td>Có thông tin biểu danh, thêm <b>quan hệ thứ tự</b>. Cho biết A hơn B hay không nhưng <b>không cho biết hơn bao nhiêu</b> (không lượng hóa được khoảng cách). Khá đơn giản.</td><td>Xếp hạng chất lượng tivi: Sony 1, Panasonic 2, Samsung 3</td><td>Các phép của thang biểu danh, thêm <b>phép xếp hạng</b> (tương quan thứ tự).<br><span class="chip add">Bổ sung</span> Trung vị, phân vị, tương quan hạng Spearman.</td></tr>
+      <tr><td><b>c. Khoảng cách</b><br>(Interval)</td><td>Có mọi thông tin của thang thứ tự, thêm khả năng <b>so sánh độ chênh lệch</b> giữa các thứ tự. Khoảng cách giữa các mức <b>đã được lượng hóa</b>. Đòi hỏi người trả lời có trình độ nhất định.</td><td>Thích Honda hơn KIA thì sẵn sàng trả thêm: 10% / 20% / 30% / 40% / 50%</td><td>Phép tính khoảng cách: <b>khoảng biến thiên, trung bình, trung vị, mode, phương sai, độ lệch chuẩn</b>.<br><span class="chip add">Bổ sung</span> Tương quan Pearson, t-test, ANOVA.</td></tr>
+      <tr><td><b>d. Tỷ lệ</b><br>(Ratio)</td><td>Có mọi đặc điểm của 3 thang trên, thêm thông tin về <b>tỷ lệ</b>. Là cấp độ <b>cao nhất</b>, cung cấp thông tin định lượng đầy đủ nhất: xác định, xếp hạng, so sánh khoảng cách và tính tỷ lệ giữa các giá trị.</td><td>Thu nhập/tháng: 3 / 6 / 9 triệu. Người 6 triệu có thu nhập <b>gấp 2 lần</b> người 3 triệu.</td><td><b>Tất cả</b> các phép toán, kể cả nhân chia tỷ lệ.<br><span class="chip add">Bổ sung</span> Trung bình nhân, hệ số biến thiên.</td></tr>
+    </table></div>
+    <div class="addbox box"><span class="lbl">Bổ sung: điểm phân biệt "khoảng cách" và "tỷ lệ"</span>Thang khoảng cách <b>không có điểm 0 tuyệt đối</b> (điểm 0 do quy ước). Ví dụ 20°C không "nóng gấp đôi" 10°C. Thang tỷ lệ có điểm 0 thật: thu nhập 0 đồng nghĩa là không có thu nhập, nên nói "gấp đôi" là có nghĩa.</div>
+    <div class="tip box"><span class="lbl">Mẹo nhớ</span><b>"Gọi tên → Xếp hàng → Đo khoảng → Chia tỷ lệ"</b>. Thang sau làm được mọi việc thang trước làm được, thêm một việc mới.</div>
+  </div>
+</section>
+
+<!-- Câu 3 -->
+<section class="q" id="cau-3" data-ch="5" data-short="Thang khoảng cách vs thang thứ tự">
+  <div class="q-head"><span class="q-num">Câu 3</span><h3>Thế nào là Thang khoảng cách? So sánh sự khác biệt giữa Thang khoảng cách và Thang thứ tự, và cho biết phạm vi ứng dụng của Thang khoảng cách.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> thang cung cấp thông tin <b>định lượng</b> về quan hệ thứ tự, cho phép so sánh <b>mức chênh lệch</b> giữa các thứ tự.</li>
+    <li><b>Khác thang thứ tự:</b> thang thứ tự chỉ biết "hơn hay kém", thang khoảng cách biết thêm "hơn kém bao nhiêu". Thang khoảng cách dùng được trung bình và độ lệch chuẩn, nhưng đòi hỏi người trả lời có trình độ hơn.</li>
+    <li><b>Phạm vi:</b> đo thái độ, ý kiến, các con số liệt kê (điểm đánh giá, chỉ số…).</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Thang khoảng cách (Interval Scale)</b> là loại thang cung cấp <b>thông tin định lượng</b> về quan hệ thứ tự giữa các sự vật hoặc hiện tượng. Thang có tất cả thông tin của một thang thứ tự và còn <b>cho phép so sánh sự khác nhau giữa các thứ tự đó</b>.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>"Nếu bạn thích kiểu xe HONDA hơn kiểu xe KIA thì bạn sẵn sàng trả thêm bao nhiêu % để mua xe HONDA?" &nbsp;<span class="cb"></span> 10% &nbsp;<span class="cb"></span> 20% &nbsp;<span class="cb"></span> 30% &nbsp;<span class="cb"></span> 40% &nbsp;<span class="cb"></span> 50%<br>
+    Câu trả lời cho biết người này thích Honda hơn, và còn cho biết thích hơn <b>đến mức nào</b>.</div>
+    <h4>2. Đặc điểm</h4>
+    <ul>
+      <li>Khoảng cách giữa các thứ tự <b>đã được lượng hóa</b>, và các khoảng bằng nhau (khoảng 1→2 bằng khoảng 4→5).</li>
+      <li>Đòi hỏi người được hỏi có <b>trình độ nhất định</b> mới cung cấp được thông tin.</li>
+      <li>Phép toán: khoảng biến thiên, trung bình, trung vị, mode, phương sai, độ lệch chuẩn.</li>
+      <li><span class="chip add">Bổ sung</span> Điểm 0 chỉ là quy ước, nên không tính được tỷ lệ "gấp bao nhiêu lần".</li>
+    </ul>
+    <h4>3. So sánh thang khoảng cách và thang thứ tự</h4>
+    <div class="tbl-wrap"><table>
+      <tr><th>Tiêu chí</th><th>Thang thứ tự</th><th>Thang khoảng cách</th></tr>
+      <tr><td>Thông tin cung cấp</td><td>Biểu danh và <b>thứ tự</b> (A hơn B)</td><td>Biểu danh, thứ tự và <b>độ lớn chênh lệch</b> (A hơn B bao nhiêu)</td></tr>
+      <tr><td>Lượng hóa khoảng cách</td><td class="bad">Không. Khoảng cách giữa hạng 1 và 2 có thể khác hạng 2 và 3.</td><td class="good">Có. Các khoảng cách bằng nhau và đo được.</td></tr>
+      <tr><td>Bản chất thông tin</td><td>Mức độ định tính: nhiều hơn, ít hơn, cao hơn, thấp hơn</td><td>Thông tin định lượng</td></tr>
+      <tr><td>Phép toán thống kê</td><td>Đếm, %, xếp hạng, tương quan thứ tự (trung vị)</td><td>Thêm trung bình, phương sai, độ lệch chuẩn, khoảng biến thiên</td></tr>
+      <tr><td>Yêu cầu người trả lời</td><td>Khá đơn giản, dễ trả lời</td><td>Cần có trình độ nhất định</td></tr>
+      <tr><td>Ví dụ</td><td>Xếp hạng TV: Sony 1, Panasonic 2, Samsung 3</td><td>Sẵn sàng trả thêm 10% / 20% / 30%… cho Honda</td></tr>
+    </table></div>
+    <h4>4. Phạm vi ứng dụng</h4>
+    <ul>
+      <li>Đo lường <b>thái độ, ý kiến</b> của người tiêu dùng (mức độ hài lòng, ưa thích, đồng ý).</li>
+      <li>Đo <b>những con số liệt kê</b>: điểm đánh giá, chỉ số, mức sẵn lòng chi trả.</li>
+      <li><span class="chip add">Bổ sung</span> Trong thực tế, thang <b>Likert</b> và thang <b>Mindak</b> (ý nghĩa đối nghịch) thường được xử lý như thang khoảng cách để tính điểm trung bình, kiểm định độ tin cậy (Cronbach's Alpha) và phân tích nhân tố.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Câu 4 -->
+<section class="q" id="cau-4" data-ch="5" data-short="Câu hỏi mở: thuận lợi & khó khăn">
+  <div class="q-head"><span class="q-num">Câu 4</span><h3>Thế nào là câu hỏi tự do trả lời (câu hỏi mở)? Phân tích những thuận lợi và khó khăn khi nhà nghiên cứu sử dụng dạng câu hỏi này trong quá trình thu thập dữ liệu.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> người trả lời tự do trả lời theo ý mình, không có phương án cho sẵn.</li>
+    <li><b>Thuận lợi (4):</b> thu câu trả lời bất ngờ; người trả lời bộc lộ rõ quan điểm; giảm thất vọng vì được phát biểu; tốt để mở đầu phỏng vấn.</li>
+    <li><b>Khó khăn (5):</b> khó hiểu khi người trả lời diễn đạt kém; khó mã hóa và phân tích; phụ thuộc ghi chép của phỏng vấn viên; khó thu khi gửi bảng hỏi; mất thời gian vì nói lan man.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Câu hỏi tự do trả lời (câu hỏi mở)</b> là dạng câu hỏi mà người trả lời có thể <b>tự do trả lời theo ý mình</b>, trong phạm vi nội dung câu hỏi đặt ra. Nhà nghiên cứu không đưa ra phương án trả lời có sẵn.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>"Khi mua sắm ở siêu thị X, bạn thích hay không thích siêu thị này ở điểm nào?"</div>
+    <div class="two">
+      <div class="card pro"><h5>✅ Thuận lợi</h5><ul>
+        <li>Thu được <b>những câu trả lời bất ngờ</b>, không dự liệu trước, nên phát hiện vấn đề mới.</li>
+        <li>Người trả lời <b>bộc lộ rõ ràng hơn quan điểm</b>, không bị gò bó bởi nội dung câu hỏi.</li>
+        <li><b>Giảm sự thất vọng</b> của người trả lời: ở câu hỏi đóng họ không được phát biểu ý kiến mà chỉ chọn phương án có sẵn.</li>
+        <li><b>Tốt khi mở đầu phỏng vấn</b>, giúp tạo quan hệ với người được hỏi.</li>
+      </ul></div>
+      <div class="card con"><h5>⚠️ Khó khăn</h5><ul>
+        <li><b>Khó hiểu</b> người trả lời khi họ diễn đạt kém.</li>
+        <li><b>Khó mã hóa và phân tích</b> vì câu trả lời đa dạng, không chuẩn hóa.</li>
+        <li><b>Phụ thuộc sự ghi chép</b> của người phỏng vấn, dễ ghi thiếu hoặc diễn giải sai.</li>
+        <li><b>Khó thu được câu trả lời</b> khi gửi bảng hỏi (thư, online), vì người trả lời ngại viết.</li>
+        <li>Đôi khi <b>mất thời gian</b> vì người trả lời nói lan man.</li>
+      </ul></div>
+    </div>
+    <h4>2. Các dạng câu hỏi mở liên quan <span class="chip slide">Slide</span></h4>
+    <ul>
+      <li><b>Câu hỏi thăm dò:</b> hỏi gợi mở thêm sau khi người được hỏi trả lời, ví dụ "…còn điều gì khác nữa không?", "…có chê bai điều gì nữa không?". Giúp câu trả lời đầy đủ, hoàn chỉnh hơn yêu cầu của câu hỏi gốc.</li>
+      <li><b>Kỹ thuật hoàn tất / hiện hình:</b> người trả lời hoàn tất câu còn dở dang, ví dụ "Tôi ghét nhất loại dầu gội đầu……", "Dầu gội X được ưa chuộng vì có đặc tính là……".</li>
+    </ul>
+    <div class="tip box"><span class="lbl">Khi nào nên dùng câu hỏi mở?</span>Dùng trong nghiên cứu khám phá, khi chưa biết hết các phương án trả lời; ở đầu cuộc phỏng vấn để "phá băng"; hoặc làm phương án "Khác (ghi rõ): ……" trong câu hỏi đóng. Với khảo sát số lượng lớn nên hạn chế vì khó xử lý.</div>
+  </div>
+</section>
+
+<!-- Câu 5 -->
+<section class="q" id="cau-5" data-ch="5" data-short="Câu hỏi thu thập dữ liệu định tính (điều mục, Mindak)">
+  <div class="q-head"><span class="q-num">Câu 5</span><h3>Trình bày các dạng câu hỏi phổ biến dùng để thu thập dữ liệu định tính trong bảng hỏi, bao gồm dạng câu hỏi sử dụng thang theo "điều mục" và thang Mindak (ý nghĩa đối nghịch).</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 5 dạng</span><ul>
+    <li><b>a. Thang "điều mục":</b> dùng nhiều điều mục để chỉ thứ tự hoặc tính chất (Rất hài lòng → Rất không hài lòng).</li>
+    <li><b>b. Thang tượng hình:</b> dùng hình vẽ hoặc đoạn thẳng để người được hỏi đánh dấu vị trí thái độ.</li>
+    <li><b>c. Thang Mindak:</b> các cặp tính từ đối nghịch (Bẩn 1-2-3-4-5 Sạch).</li>
+    <li><b>d. Thang Likert:</b> mức độ đồng ý hoặc không đồng ý với một dãy phát biểu.</li>
+    <li><b>e. Thang xếp hạng thứ tự:</b> xếp hạng các đối tượng theo đánh giá của người trả lời.</li>
+  </ul></div>
+  <div class="detail">
+    <p>Theo slide (mục 1.3.1), dữ liệu định tính (thái độ, cảm nhận, đánh giá) được thu thập bằng các dạng câu hỏi sau: <span class="chip slide">Slide</span></p>
+    <h4>a. Câu hỏi sử dụng thang theo "điều mục"</h4>
+    <p>Dùng <b>nhiều điều mục khác nhau</b> để chỉ "thứ tự" hoặc tính chất của sự vật.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Mức độ hài lòng của bạn khi mua sắm trên Shopee: <span class="cb"></span> Rất hài lòng <span class="cb"></span> Khá hài lòng <span class="cb"></span> Bình thường <span class="cb"></span> Không hài lòng <span class="cb"></span> Rất không hài lòng</div>
+    <p><b>Lưu ý số lượng mục:</b> tùy mục tiêu nghiên cứu và phân tích; không nên có quá nhiều lựa chọn (5 hoặc 6 mục là phù hợp); các mục thuận lợi và bất thuận lợi nên ngang nhau. <span class="see">(Xem chi tiết ở <a href="#cau-14">Câu 14</a>.)</span></p>
+
+    <h4>b. Câu hỏi sử dụng thang tượng hình</h4>
+    <p>Dùng <b>hình vẽ</b> để hỏi về thái độ đánh giá. Người được hỏi xác định vị trí thái độ của mình trên một <b>đoạn thẳng hoặc hình vẽ</b> trải từ cực này sang cực kia.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Thái độ về cung cách phục vụ của quầy hàng, đặc tính "Phục vụ nhanh":<br>Rất thỏa mãn |——————————————| Hoàn toàn không thỏa mãn<br><span class="chip add">Bổ sung</span> Dạng phổ biến hiện nay là thang mặt cười 😀 🙂 😐 🙁 😠, hợp với trẻ em hoặc người ít chữ.</div>
+
+    <h4>c. Câu hỏi có ý nghĩa đối nghịch nhau (thang Mindak)</h4>
+    <p>Dải thái độ được chia thành <b>một chuỗi tính từ ghép thành từng cặp có ý nghĩa đối nghịch</b>, tức "hai cực" trái nghĩa như "lạnh – nóng", "thích – không thích". Người trả lời khoanh số ứng với vị trí của mình giữa hai cực.</p>
+    <div class="ex box"><span class="lbl">Ví dụ: suy nghĩ của anh (chị) về nhà hàng A</span>
+      <div class="mindak">
+        <span>Bẩn</span><div class="pts"><span>1</span><span>2</span><span>3</span><span class="sel">4</span><span>5</span></div><span class="r">Sạch</span>
+        <span>Rẻ</span><div class="pts"><span>1</span><span>2</span><span class="sel">3</span><span>4</span><span>5</span></div><span class="r">Đắt</span>
+        <span>Dở</span><div class="pts"><span>1</span><span>2</span><span>3</span><span>4</span><span class="sel">5</span></div><span class="r">Ngon</span>
+        <span>Chậm</span><div class="pts"><span>1</span><span class="sel">2</span><span>3</span><span>4</span><span>5</span></div><span class="r">Nhanh</span>
+      </div>
+      Nối các điểm đã chọn ta được "hồ sơ hình ảnh" của nhà hàng A: khá sạch, giá vừa, rất ngon, phục vụ hơi chậm.
+    </div>
+    <p class="addbox box"><span class="lbl">Bổ sung</span>Trong giáo trình quốc tế, thang Mindak tương ứng với <b>thang vi phân ngữ nghĩa (Semantic Differential, Osgood)</b>, thường có 5 hoặc 7 điểm. Thang này rất hay dùng để đo <b>hình ảnh thương hiệu</b> và so sánh hình ảnh giữa các thương hiệu cạnh tranh.</p>
+
+    <h4>d. Câu hỏi sử dụng thang Likert</h4>
+    <p>Người trả lời biểu thị <b>mức độ đồng ý hoặc không đồng ý</b> với các đề nghị (phát biểu) trình bày theo một dãy khoản mục liên quan.</p>
+    <div class="tbl-wrap"><table class="keep-table">
+      <tr><th>Phát biểu</th><th>Hoàn toàn đồng ý</th><th>Đồng ý có mức độ</th><th>Bình thường</th><th>Không đồng ý có mức độ</th><th>Hoàn toàn không đồng ý</th></tr>
+      <tr><td>Mặt hàng phong phú</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+      <tr><td>Chất lượng cao</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+    </table></div>
+
+    <h4>e. Câu hỏi sử dụng thang xếp hạng thứ tự</h4>
+    <p>Yêu cầu người được hỏi <b>xếp hạng thứ tự</b> các sự vật hoặc hiện tượng theo đánh giá của họ.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Xếp hạng độ an toàn của các phương tiện (1 = an toàn nhất, 5 = kém an toàn nhất): Máy bay ___ Tàu lửa ___ Ô tô ___ Tàu thủy ___ Xe gắn máy ___</div>
+    <div class="tip box"><span class="lbl">Mẹo phân biệt nhanh</span><b>Điều mục</b>: một câu hỏi, chọn một mức. <b>Mindak</b>: nhiều cặp tính từ trái nghĩa. <b>Likert</b>: nhiều phát biểu, mỗi phát biểu chọn mức đồng ý. <b>Tượng hình</b>: đánh dấu trên hình hoặc đoạn thẳng. <b>Xếp hạng</b>: đánh số thứ tự 1, 2, 3…</div>
+  </div>
+</section>
+
+<!-- Câu 6 -->
+<section class="q" id="cau-6" data-ch="5" data-short="Câu hỏi đóng: phân đôi & xếp hạng">
+  <div class="q-head"><span class="q-num">Câu 6</span><h3>Phân tích các dạng câu hỏi đóng thường gặp, bao gồm Câu hỏi phân đôi và Câu hỏi xếp hạng thứ tự. Nêu rõ ưu điểm và nhược điểm của mỗi dạng.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Câu hỏi đóng:</b> cả câu hỏi lẫn câu trả lời đều được cấu trúc sẵn.</li>
+    <li><b>Các dạng:</b> phân đôi; xếp hạng thứ tự; đánh dấu theo danh sách; một lựa chọn; bậc thang.</li>
+    <li><b>Phân đôi</b> (chọn 1 trong 2): ưu là nhanh, dễ, dễ xử lý; nhược là thiếu chi tiết, cần từ ngữ chính xác, ép người trả lời chọn.</li>
+    <li><b>Xếp hạng:</b> ưu là cho thông tin nhanh, dễ lập bảng, dễ giải thích; nhược là không biết mức cách biệt, cần hiểu biết mọi đề mục, khó bao quát mọi tình huống.</li>
+  </ul></div>
+  <div class="detail">
+    <p><b>Câu hỏi đóng</b> là dạng câu hỏi mà <b>cả câu hỏi lẫn câu trả lời đều được cấu trúc</b>: người trả lời chọn trong các phương án có sẵn. <span class="chip slide">Slide</span></p>
+
+    <h4>a. Câu hỏi phân đôi</h4>
+    <p>Người được hỏi chỉ chọn <b>một trong hai câu trả lời</b>, như "có hoặc không", "đồng ý hoặc không đồng ý".</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Quần áo có được giao đúng hẹn không? <span class="cb"></span> Có &nbsp; <span class="cb"></span> Không</div>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul>
+        <li>Thiết kế nhanh chóng, dễ dàng, tiện lợi.</li>
+        <li>Dễ dàng cho người trả lời.</li>
+        <li>Người phỏng vấn ít có thành kiến khi gặp câu trả lời đặc biệt.</li>
+        <li>Thuận tiện trong xử lý, tính toán và phân tích.</li>
+      </ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul>
+        <li>Cung cấp <b>không đủ thông tin chi tiết</b>.</li>
+        <li>Phải đặt câu hỏi và dùng từ ngữ <b>chính xác</b>.</li>
+        <li><b>Bắt buộc người trả lời lựa chọn</b> dù họ có thể chưa chắc chắn, dễ sai lệch.</li>
+      </ul></div>
+    </div>
+
+    <h4>b. Câu hỏi xếp hạng thứ tự</h4>
+    <p>Câu trả lời gồm <b>nhiều khoản mục</b> để người trả lời so sánh, lựa chọn và <b>xếp hạng theo thứ tự</b>.</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Sắp xếp lý do chọn dịch vụ của ngân hàng X từ ít quan trọng nhất (1) đến quan trọng nhất (5): Thương hiệu ___ Chất lượng dịch vụ ___ Giá cả ___ Vị trí ___ Quảng cáo ___</div>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul>
+        <li>Cho thông tin nhanh chóng.</li>
+        <li>Hỏi và lập thành bảng, cột tương đối dễ; thuận tiện khi xử lý, phân tích.</li>
+        <li>Dễ giải thích cho người trả lời.</li>
+      </ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul>
+        <li><b>Không chỉ ra mức độ cách biệt</b> giữa các lựa chọn: hạng 1 và hạng 2 có thể rất sát hoặc rất xa.</li>
+        <li>Người trả lời <b>phải có kiến thức về tất cả các đề mục</b>.</li>
+        <li><b>Khó bao quát đầy đủ</b> các tình huống.</li>
+      </ul></div>
+    </div>
+
+    <h4>c. Các dạng câu hỏi đóng khác <span class="chip slide">Slide</span></h4>
+    <div class="tbl-wrap"><table>
+      <tr><th>Dạng</th><th>Đặc điểm</th><th>Ví dụ</th></tr>
+      <tr><td>Đánh dấu theo danh sách</td><td>Đánh dấu <b>một hay nhiều</b> phương án được liệt kê</td><td>Bạn đã dùng dịch vụ của ngân hàng nào: <span class="cb"></span> BIDV <span class="cb"></span> Agribank <span class="cb"></span> ACB…</td></tr>
+      <tr><td>Một lựa chọn</td><td>Chọn <b>một</b> câu trả lời thích hợp nhất</td><td>Dịch vụ dùng thường xuyên nhất: <span class="cb"></span> Tài khoản <span class="cb"></span> Thẻ ATM <span class="cb"></span> Thẻ tín dụng <span class="cb"></span> Vay mua nhà</td></tr>
+      <tr><td>Bậc thang</td><td>Thể hiện mức độ ưa thích hoặc đồng ý; <b>biến thông tin định tính thành định lượng</b></td><td>Mức ưa thích điện thoại B: Ghét – Ghét vừa phải – Bình thường – Thích vừa phải – Thích</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- Câu 7 -->
+<section class="q" id="cau-7" data-ch="5" data-short="Thuộc tính của bản câu hỏi tốt">
+  <div class="q-head"><span class="q-num">Câu 7</span><h3>Trong thiết kế bảng hỏi, hãy giải thích các tiêu chí quan trọng để đảm bảo thuộc tính của một bản câu hỏi tốt.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 5 thuộc tính</span><ul>
+    <li>Chuyển tải đúng <b>nội dung muốn hỏi</b> vào các câu hỏi.</li>
+    <li>Giúp người trả lời <b>hiểu rõ</b> các câu hỏi.</li>
+    <li><b>Khuyến khích hợp tác</b> và tạo niềm tin rằng câu trả lời được <b>giữ kín</b>.</li>
+    <li><b>Hướng dẫn rõ ràng</b> điều cần biết và cách trả lời.</li>
+    <li><b>Dễ thực hiện</b> cho người điều tra và <b>tiện cho xử lý</b> dữ liệu về sau.</li>
+  </ul></div>
+  <div class="detail">
+    <p><b>Bản câu hỏi</b> là một tập hợp các câu hỏi và câu trả lời sắp xếp theo một logic nhất định, nhằm thu thập và ghi chép lại những thông tin xác đáng với độ chính xác và hoàn hảo tương đối. Một bản câu hỏi tốt cần đạt các thuộc tính sau: <span class="chip slide">Slide</span></p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:32%">Thuộc tính</th><th>Giải thích</th></tr>
+      <tr><td><b>1. Chuyển tải nội dung muốn hỏi</b> vào trong các câu hỏi</td><td>Mỗi câu hỏi phải gắn với một thông tin cần thu thập, phục vụ đúng mục tiêu nghiên cứu. Không thừa (hỏi những gì không dùng đến) và không thiếu (bỏ sót biến cần đo).</td></tr>
+      <tr><td><b>2. Giúp người trả lời hiểu rõ</b> các câu hỏi</td><td>Từ ngữ đơn giản, rõ nghĩa, phù hợp trình độ đối tượng. Mọi người hiểu câu hỏi theo <b>cùng một nghĩa</b>, nhờ vậy câu trả lời mới so sánh được.</td></tr>
+      <tr><td><b>3. Khuyến khích hợp tác</b> và tin rằng câu trả lời được <b>giữ kín</b></td><td>Lời giới thiệu lịch sự, nêu mục đích và cam kết bảo mật. Người trả lời yên tâm thì trả lời trung thực hơn, tỷ lệ phản hồi cao hơn.</td></tr>
+      <tr><td><b>4. Hướng dẫn rõ ràng</b> điều muốn biết và cách trả lời</td><td>Ghi rõ "chọn một", "chọn nhiều", "xếp hạng từ 1 đến 5", "nếu trả lời Không thì chuyển sang câu 12"… để tránh trả lời sai cách.</td></tr>
+      <tr><td><b>5. Dễ thực hiện cho người điều tra</b> và <b>tiên liệu trước yêu cầu xử lý</b></td><td>Bố cục logic, dễ hỏi, dễ ghi chép. Câu trả lời được thiết kế sẵn để <b>dễ mã hóa và nhập liệu</b>, giúp xử lý hiệu quả.</td></tr>
+    </table></div>
+    <div class="addbox box"><span class="lbl">Bổ sung: các tiêu chí thường được nhắc thêm</span>
+      <ul>
+        <li><b>Ngắn gọn vừa đủ:</b> bảng hỏi quá dài khiến người trả lời mệt và trả lời qua loa (thường nên dưới 15–20 phút).</li>
+        <li><b>Trình tự logic:</b> từ dễ đến khó, từ chung đến riêng, câu nhạy cảm để cuối.</li>
+        <li><b>Khách quan:</b> không gợi ý, không định kiến (xem <a href="#cau-9">Câu 9</a>).</li>
+        <li><b>Trình bày đẹp, dễ nhìn:</b> theo slide Chương 7, bảng hỏi in trên giấy màu, trình bày đẹp cho tỷ lệ trả lời cao hơn khoảng 3%.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 8 -->
+<section class="q" id="cau-8" data-ch="5" data-short="Các bước thiết kế bảng câu hỏi">
+  <div class="q-head"><span class="q-num">Câu 8</span><h3>Trình bày chi tiết các bước cơ bản để thiết kế một bảng câu hỏi hoàn chỉnh trong nghiên cứu marketing.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 7 bước</span><ul>
+    <li><b>B1.</b> Xác định thông tin cần tìm → <b>B2.</b> Xác định phương pháp phỏng vấn/điều tra → <b>B3.</b> Quyết định dạng câu hỏi và soạn thảo → <b>B4.</b> Đánh giá nội dung câu hỏi → <b>B5.</b> Xác định cấu trúc bản câu hỏi → <b>B6.</b> Xác định đặc tính vật lý → <b>B7.</b> Kiểm tra, kiểm nghiệm thử, sửa chữa.</li>
+    <li>Câu thần chú: <b>"Tìm – Cách – Soạn – Xét – Xếp – Trình bày – Thử"</b>.</li>
+  </ul></div>
+  <div class="detail">
+    <div class="flow c5">
+      <div class="st"><b>Bước 1</b>Xác định thông tin cần tìm</div>
+      <div class="st"><b>Bước 2</b>Xác định phương pháp điều tra</div>
+      <div class="st"><b>Bước 3</b>Quyết định dạng &amp; soạn câu hỏi</div>
+      <div class="st"><b>Bước 4</b>Đánh giá nội dung câu hỏi</div>
+      <div class="st"><b>Bước 5</b>Xác định cấu trúc bản câu hỏi</div>
+      <div class="st"><b>Bước 6</b>Xác định đặc tính vật lý</div>
+      <div class="st"><b>Bước 7</b>Kiểm tra, thử nghiệm, sửa chữa</div>
+    </div>
+
+    <h4>Bước 1. Xác định thông tin cần tìm <span class="chip slide">Slide</span></h4>
+    <ul>
+      <li><b>Liệt kê những gì cần đo lường</b> dựa trên mục tiêu nghiên cứu. Nếu danh sách quá dài, loại bớt nội dung xa mục tiêu để tiết kiệm thời gian và chi phí.</li>
+      <li><b>Dự kiến cách sử dụng</b> các biến số đo được và <b>kỹ thuật phân tích</b> sẽ dùng, để dữ liệu thu về có ý nghĩa.</li>
+    </ul>
+
+    <h4>Bước 2. Xác định phương pháp phỏng vấn/điều tra</h4>
+    <ul>
+      <li><b>Điều tra bằng thư tín:</b> gửi bản câu hỏi qua bưu điện, hoặc người trả lời tự lấy ở những địa điểm nhất định.</li>
+      <li><b>Điều tra bằng phiếu trực tiếp</b> (phỏng vấn mặt đối mặt).</li>
+      <li><b>Phỏng vấn qua điện thoại.</b></li>
+      <li><b>Điều tra qua thư điện tử (email)</b> hoặc trực tuyến.</li>
+    </ul>
+    <p>Phương pháp chi phối cách viết câu hỏi. Ví dụ: qua điện thoại thì câu hỏi phải ngắn, ít lựa chọn; tự điền thì cần hướng dẫn thật rõ vì không có người giải thích.</p>
+
+    <h4>Bước 3. Quyết định dạng câu hỏi và soạn thảo câu hỏi</h4>
+    <p>Chọn dạng câu hỏi phù hợp: <b>câu hỏi định tính / định lượng</b>, <b>câu hỏi mở / đóng</b> (xem <a href="#cau-4">Câu 4</a>, <a href="#cau-5">Câu 5</a>, <a href="#cau-6">Câu 6</a>). Dùng từ rõ ràng, chính xác. Những từ khó hiểu như "thường xuyên", "thông thường" cần ghi chú rõ mức độ.</p>
+
+    <h4>Bước 4. Đánh giá nội dung câu hỏi</h4>
+    <p>Với mỗi câu hỏi, tự hỏi: câu hỏi có cần thiết không? Người trả lời có hiểu không? Họ có thông tin để trả lời không? Họ có sẵn lòng cung cấp không? <b>Tránh</b> câu hỏi gợi ý, định kiến, đòi hồi tưởng quá nhiều, câu quá dài, câu có nhiều câu trả lời cùng lúc (xem <a href="#cau-9">Câu 9</a>). Với câu hỏi nhạy cảm cần có cách khắc phục (xem <a href="#cau-13">Câu 13</a>).</p>
+
+    <h4>Bước 5. Xác định cấu trúc bản câu hỏi</h4>
+    <p>Sắp xếp theo trình tự: <b>(1) Phần mở đầu / câu hỏi hướng dẫn → (2) Câu hỏi định tính (gạn lọc) → (3) Câu hỏi hâm nóng → (4) Câu hỏi đặc thù → (5) Câu hỏi phụ (nhân khẩu học)</b>. Chừa khoảng trống ghi thông tin hành chính: tên, địa chỉ, ngày giờ phỏng vấn, chữ ký… (xem <a href="#cau-12">Câu 12</a>).</p>
+
+    <h4>Bước 6. Xác định các đặc tính vật lý của bản câu hỏi</h4>
+    <ul>
+      <li>Xem xét hình dạng, chất lượng giấy, chất lượng in ấn để tạo thiện cảm, lôi cuốn người trả lời.</li>
+      <li>Trình bày ngắn gọn, rõ ràng. Với câu hỏi mở, chừa đủ khoảng trống để ghi câu trả lời.</li>
+      <li>In thành tập sách nhỏ đôi khi hấp dẫn hơn kẹp nhiều trang rời.</li>
+      <li>Khi nhảy quãng phải chú thích rõ, ví dụ: "Nếu trả lời <i>Có</i> → chuyển đến câu 12; nếu <i>Không</i> → trả lời tiếp câu 6".</li>
+    </ul>
+
+    <h4>Bước 7. Kiểm tra, kiểm nghiệm thử, sửa chữa</h4>
+    <p>Thử bảng hỏi trên một <b>mẫu nhỏ</b> trước khi phỏng vấn chính thức, rồi xem xét: đáp viên có hiểu và trả lời được không, có thực hiện tốt không, thông tin có ghi nhận tốt không, cần bao nhiêu thời gian. Sau đó <b>sửa chữa</b> và hoàn thiện (xem <a href="#cau-15">Câu 15</a>).</p>
+  </div>
+</section>
+
+<!-- Câu 9 -->
+<section class="q" id="cau-9" data-ch="5" data-short="Những câu hỏi cần tránh khi soạn thảo">
+  <div class="q-head"><span class="q-num">Câu 9</span><h3>Khi soạn thảo câu hỏi (Bước 3), nhà nghiên cứu cần tránh những loại câu hỏi nào để đảm bảo tính khách quan và dễ hiểu cho người trả lời? Nêu ví dụ minh họa.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 6 loại cần tránh</span><ul>
+    <li>Câu hỏi dùng <b>từ ngữ mơ hồ</b> ("thường xuyên", "thông thường").</li>
+    <li>Câu hỏi <b>gợi ý</b>, ngầm đặt sẵn câu trả lời.</li>
+    <li>Câu hỏi <b>định kiến</b>: phương án trả lời nghiêng về một phía.</li>
+    <li>Câu hỏi đòi hỏi <b>hồi tưởng quá nhiều</b>.</li>
+    <li>Câu hỏi <b>quá dài</b>.</li>
+    <li>Câu hỏi <b>có nhiều câu trả lời cùng lúc</b> (câu hỏi kép).</li>
+  </ul></div>
+  <div class="detail">
+    <p>Trong slide, các yêu cầu này nằm ở phần soạn thảo và <b>đánh giá nội dung câu hỏi</b> (Bước 3–4). <span class="chip slide">Slide</span></p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:20%">Loại cần tránh</th><th style="width:28%">Vì sao</th><th>Ví dụ <span class="bad">chưa tốt</span></th><th>Cách sửa <span class="good">tốt hơn</span></th></tr>
+      <tr><td><b>1. Từ ngữ mơ hồ</b></td><td>Mỗi người hiểu một kiểu nên kết quả không so sánh được</td><td>"Bạn có <b>thường</b> đi xem phim không?"</td><td>"Trong 1 tháng qua, bạn đi xem phim mấy lần?" <span class="cb"></span> 0 <span class="cb"></span> 1–2 <span class="cb"></span> 3–4 <span class="cb"></span> ≥5</td></tr>
+      <tr><td><b>2. Câu hỏi gợi ý</b></td><td>Có hướng dẫn hoặc ngầm đặt câu trả lời, khiến người trả lời "chiều theo"</td><td>"Bạn đồng ý rằng phương pháp giảng dạy của ông A là tốt chứ?"</td><td>"Bạn đánh giá phương pháp giảng dạy của ông A như thế nào?" (Rất kém → Rất tốt)</td></tr>
+      <tr><td><b>3. Câu hỏi định kiến</b></td><td>Các khoản mục trả lời thiết kế thiên về phía "tích cực" hoặc "tiêu cực"</td><td>"Bạn có thích công việc này không?" <span class="cb"></span> Đặc biệt thích <span class="cb"></span> Rất thích <span class="cb"></span> Thích <span class="cb"></span> Không thích lắm<br><i>(3 mức thích, chỉ 1 mức không thích)</i></td><td><span class="cb"></span> Rất không thích <span class="cb"></span> Không thích <span class="cb"></span> Bình thường <span class="cb"></span> Thích <span class="cb"></span> Rất thích</td></tr>
+      <tr><td><b>4. Hồi tưởng quá nhiều</b></td><td>Người trả lời không nhớ nổi nên đoán bừa</td><td>"Trong 1 năm qua bạn đã xem TV bao nhiêu giờ?"</td><td>"Trung bình mỗi ngày bạn xem TV bao nhiêu giờ?" <span class="cb"></span> &lt;1 <span class="cb"></span> 1–2 <span class="cb"></span> 2–3 <span class="cb"></span> &gt;3</td></tr>
+      <tr><td><b>5. Câu hỏi quá dài</b></td><td>Dễ làm nản lòng, người trả lời không theo dõi được</td><td>"Xét đến giá cả, chất lượng, mẫu mã, dịch vụ hậu mãi và uy tín thương hiệu mà bạn biết qua bạn bè và quảng cáo, bạn có định mua…?"</td><td>Tách thành các câu ngắn, mỗi câu hỏi một ý</td></tr>
+      <tr><td><b>6. Nhiều câu trả lời cùng lúc</b> (câu hỏi kép)</td><td>Hỏi 2 ý trong 1 câu: trả lời "Có" thì không biết đồng ý với ý nào</td><td>"Bạn có cho rằng bánh này <b>vừa ngon vừa ngọt</b> không?"</td><td>Tách: "Bánh có ngon không?" và "Bánh có ngọt không?"</td></tr>
+    </table></div>
+    <div class="ex box"><span class="lbl">Phân tích bài tập "Đánh giá các câu hỏi sau" trong slide</span>
+      <ol>
+        <li>"Bánh vừa ngon vừa ngọt?" → <b>câu hỏi kép</b>.</li>
+        <li>"Bạn có thích công việc này?" (Đặc biệt thích / Rất thích / Thích / Không thích lắm) → <b>định kiến</b>, phương án lệch về phía tích cực.</li>
+        <li>"Trong 1 năm qua xem TV bao nhiêu giờ?" → <b>đòi hồi tưởng quá nhiều</b>.</li>
+        <li>"Trong 3 tháng qua dùng thẻ ATM bao nhiêu lần?" → cũng <b>đòi hồi tưởng</b>, khó nhớ chính xác. Nên rút ngắn khoảng thời gian hoặc cho các khoảng lựa chọn.</li>
+        <li>"Bạn có thường đi xem phim không?" (Ít hơn một lần / 1–2 lần/tuần…) → <b>từ ngữ mơ hồ</b> ("thường"), và phương án đầu thiếu đơn vị thời gian ("ít hơn một lần" mỗi gì?).</li>
+      </ol>
+    </div>
+    <div class="addbox box"><span class="lbl">Bổ sung</span>Ngoài ra nên tránh: <b>thuật ngữ chuyên môn, từ viết tắt</b> mà người trả lời không hiểu; <b>câu phủ định kép</b> ("Bạn không phản đối việc không tăng giá chứ?"); phương án trả lời <b>chồng lấn hoặc bỏ sót</b> (ví dụ "1–3 triệu" và "3–5 triệu" cùng chứa 3 triệu).</div>
+  </div>
+</section>
+
+<!-- Câu 10 -->
+<section class="q" id="cau-10" data-ch="5" data-short="Các loại thang đo lường (phân tích)">
+  <div class="q-head"><span class="q-num">Câu 10</span><h3>Trình bày và phân tích các loại thang đo lường trong nghiên cứu marketing.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>4 cấp độ thang đo:</b> biểu danh → thứ tự → khoảng cách → tỷ lệ (khái niệm, đặc điểm, phép toán, phạm vi áp dụng).</li>
+    <li><b>Ứng dụng trong bảng hỏi:</b> thang cho dữ liệu định tính (điều mục, tượng hình, Mindak, Likert, xếp hạng) và thang cho dữ liệu định lượng (tổng cố định, cho điểm không giới hạn).</li>
+    <li><b>Phân tích:</b> cấp càng cao thì thông tin càng nhiều, phép toán càng phong phú, nhưng người trả lời càng khó trả lời.</li>
+  </ul></div>
+  <div class="detail">
+    <p class="see">Câu này gần với <a href="#cau-2">Câu 2</a> (bảng so sánh 4 thang). Ở đây trình bày theo hướng <b>phân tích từng thang và phạm vi ứng dụng</b>.</p>
+
+    <h4>A. Bốn cấp độ thang đo lường <span class="chip slide">Slide</span></h4>
+    <h5>1. Thang biểu danh (Nominal)</h5>
+    <ul>
+      <li><b>Khái niệm:</b> thang đơn giản nhất, chỉ dùng để <b>chỉ danh</b> và phân biệt sự vật này với sự vật khác.</li>
+      <li><b>Đặc điểm:</b> chỉ ra các trạng thái riêng biệt, không có quan hệ thứ bậc. Con số chỉ là mã hóa.</li>
+      <li><b>Phép toán:</b> đếm, tính %. <b>Ví dụ:</b> giới tính, có/không dùng thẻ ATM, nghề nghiệp, thương hiệu đang dùng.</li>
+      <li><b>Phân tích:</b> dễ thiết kế, dễ trả lời, nhưng thông tin nghèo nhất: chỉ biết "bao nhiêu % thuộc nhóm nào".</li>
+    </ul>
+    <h5>2. Thang thứ tự (Ordinal)</h5>
+    <ul>
+      <li><b>Khái niệm:</b> có thông tin biểu danh, thêm <b>quan hệ thứ tự</b>; cho biết A có hơn B không nhưng không lượng hóa mức độ hơn.</li>
+      <li><b>Phép toán:</b> các phép của thang biểu danh, thêm xếp hạng (tương quan thứ tự).</li>
+      <li><b>Phạm vi:</b> đo <b>thái độ</b> (thích – không thích, tiện lợi – bất tiện, đồng ý – không đồng ý) và mức độ định tính (nhiều hơn, ít hơn, cao hơn, thấp hơn).</li>
+      <li><b>Ví dụ:</b> (1) rất không thích, (2) không thích, (3) không quan tâm, (4) thích, (5) rất thích; xếp hạng TV Sony – Panasonic – Samsung.</li>
+    </ul>
+    <h5>3. Thang khoảng cách (Interval)</h5>
+    <ul>
+      <li><b>Khái niệm:</b> cung cấp thông tin <b>định lượng</b> về thứ tự, cho phép so sánh <b>độ chênh lệch</b> giữa các thứ tự.</li>
+      <li><b>Đặc điểm:</b> khoảng cách được lượng hóa; đòi hỏi người trả lời có trình độ nhất định.</li>
+      <li><b>Phép toán:</b> khoảng biến thiên, trung bình, trung vị, mode, phương sai, độ lệch chuẩn.</li>
+      <li><b>Phạm vi:</b> đo thái độ, ý kiến, những con số liệt kê. <b>Ví dụ:</b> sẵn sàng trả thêm 10%–50% để mua Honda thay vì KIA.</li>
+    </ul>
+    <h5>4. Thang tỷ lệ (Ratio)</h5>
+    <ul>
+      <li><b>Khái niệm:</b> có mọi đặc điểm của 3 thang trên và cung cấp thêm thông tin về <b>tỷ lệ</b>.</li>
+      <li><b>Đặc điểm:</b> cấp độ cao nhất, thông tin định lượng đầy đủ nhất; xác định, xếp hạng, so sánh khoảng cách và tính tỷ lệ giữa các giá trị.</li>
+      <li><b>Phạm vi:</b> đo tuổi, thu nhập, doanh số bán, số lượng khách hàng, hành vi tiêu dùng…</li>
+      <li><b>Ví dụ:</b> thu nhập 3 / 6 / 9 triệu, nên người thứ hai có thu nhập gấp 2 lần người thứ nhất.</li>
+    </ul>
+
+    <h4>B. Ứng dụng các thang đo trong bảng hỏi <span class="chip slide">Slide</span></h4>
+    <div class="tbl-wrap"><table>
+      <tr><th>Nhóm</th><th>Dạng thang</th><th>Mô tả ngắn</th></tr>
+      <tr><td rowspan="5"><b>Thu thập dữ liệu định tính</b></td><td>Thang "điều mục"</td><td>Các điều mục chỉ thứ tự hoặc tính chất (Rất hài lòng → Rất không hài lòng)</td></tr>
+      <tr><td>Thang tượng hình</td><td>Đánh dấu vị trí thái độ trên hình vẽ hoặc đoạn thẳng</td></tr>
+      <tr><td>Thang Mindak</td><td>Cặp tính từ đối nghịch: Bẩn 1–5 Sạch, Rẻ 1–5 Đắt</td></tr>
+      <tr><td>Thang Likert</td><td>Mức độ đồng ý với dãy phát biểu</td></tr>
+      <tr><td>Thang xếp hạng thứ tự</td><td>Xếp hạng các đối tượng (độ an toàn của phương tiện)</td></tr>
+      <tr><td rowspan="2"><b>Thu thập dữ liệu định lượng</b></td><td>Thang tổng cố định (chia điểm)</td><td>Chia 100 điểm cho các nhãn hiệu (Aspirin, Anagin, Panadol, Paracetamol); số điểm cho thấy hạng bậc và mức độ hơn kém</td></tr>
+      <tr><td>Thang cho điểm không giới hạn</td><td>Cho trước điểm "chuẩn mực" (Aspirin = 10 điểm), người trả lời chấm điểm các loại khác bằng cách so với chuẩn</td></tr>
+    </table></div>
+    <div class="tip box"><span class="lbl">Kết luận khi phân tích</span>Chọn thang đo cần cân nhắc: (1) <b>bản chất thông tin</b> cần đo; (2) <b>kỹ thuật phân tích</b> dự kiến (muốn tính trung bình thì cần ít nhất thang khoảng cách); (3) <b>khả năng của người trả lời</b> (thang cao cần trình độ cao hơn). Thang càng cao, thông tin càng giàu nhưng càng khó trả lời.</div>
+  </div>
+</section>
+
+<!-- Câu 11 -->
+<section class="q" id="cau-11" data-ch="5" data-short="Các bước thiết kế bảng hỏi phỏng vấn">
+  <div class="q-head"><span class="q-num">Câu 11</span><h3>Nêu và phân tích các bước của thiết kế bảng câu hỏi phỏng vấn.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li>7 bước: (1) xác định thông tin cần tìm; (2) xác định phương pháp phỏng vấn; (3) quyết định dạng câu hỏi và soạn thảo; (4) đánh giá nội dung câu hỏi; (5) xác định cấu trúc; (6) xác định đặc tính vật lý; (7) kiểm tra, thử nghiệm, sửa chữa.</li>
+    <li>Mỗi bước phân tích theo: <b>làm gì → tại sao quan trọng → lưu ý</b>.</li>
+  </ul></div>
+  <div class="detail">
+    <p class="see">Nội dung chi tiết từng bước xem ở <a href="#cau-8">Câu 8</a>. Dưới đây là bảng <b>phân tích</b> để trả lời theo hướng "nêu và phân tích".</p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:18%">Bước</th><th>Nội dung chính</th><th>Vì sao quan trọng / Lưu ý khi làm</th></tr>
+      <tr><td><b>1. Xác định thông tin cần tìm</b></td><td>Liệt kê biến cần đo theo mục tiêu; loại bỏ nội dung xa mục tiêu; dự kiến kỹ thuật phân tích.</td><td>Là "nền móng". Xác định sai thì cả bảng hỏi lệch mục tiêu, tốn kém mà thiếu dữ liệu cần thiết. Nên lập bảng: <i>mục tiêu → thông tin cần → câu hỏi</i>.</td></tr>
+      <tr><td><b>2. Xác định phương pháp phỏng vấn</b></td><td>Trực tiếp, điện thoại, thư tín, email/online.</td><td>Phương pháp quyết định độ dài, độ phức tạp, cách trình bày. Phỏng vấn trực tiếp hỏi được câu phức tạp; điện thoại cần câu ngắn; tự điền cần hướng dẫn rõ.</td></tr>
+      <tr><td><b>3. Quyết định dạng câu hỏi và soạn thảo</b></td><td>Chọn câu hỏi mở/đóng, định tính/định lượng; chọn thang đo; viết câu hỏi bằng từ ngữ rõ ràng.</td><td>Dạng câu hỏi quyết định loại dữ liệu và phép phân tích dùng được. Từ ngữ quyết định người trả lời hiểu đúng hay sai.</td></tr>
+      <tr><td><b>4. Đánh giá nội dung câu hỏi</b></td><td>Kiểm tra từng câu: cần thiết không, hiểu được không, có thông tin để trả lời không, có sẵn lòng trả lời không; tránh câu gợi ý, định kiến, kép, dài, hồi tưởng nhiều.</td><td>Là bước "lọc" để bảo đảm <b>khách quan</b> và giảm sai số do người trả lời. Câu nhạy cảm phải có cách hỏi khéo léo.</td></tr>
+      <tr><td><b>5. Xác định cấu trúc</b></td><td>Mở đầu → định tính (gạn lọc) → hâm nóng → đặc thù → câu hỏi phụ; chừa chỗ ghi thông tin hành chính.</td><td>Trình tự hợp lý giúp phỏng vấn trôi chảy, tạo thiện cảm, phỏng vấn đúng đối tượng, hạn chế người trả lời bỏ ngang.</td></tr>
+      <tr><td><b>6. Xác định đặc tính vật lý</b></td><td>Giấy, in ấn, bố cục, khoảng trống, chỉ dẫn nhảy câu.</td><td>Hình thức đẹp tăng tỷ lệ trả lời. Chỉ dẫn nhảy câu rõ ràng giúp tránh hỏi sai, ghi sai.</td></tr>
+      <tr><td><b>7. Kiểm tra, thử nghiệm, sửa chữa</b></td><td>Thử trên mẫu nhỏ; kiểm tra mức hiểu, cách thực hiện, ghi nhận, thời gian; sửa và hoàn thiện.</td><td>Phát hiện lỗi <b>trước</b> khi tốn chi phí điều tra chính thức. Bỏ qua bước này dễ phải điều tra lại.</td></tr>
+    </table></div>
+    <div class="tip box"><span class="lbl">Ý kết luận</span>Các bước có quan hệ <b>lặp lại</b>: phát hiện lỗi ở bước 7 thì quay lại sửa ở bước 3–6. Thiết kế bảng hỏi vừa là khoa học (logic, đo lường) vừa là nghệ thuật (từ ngữ, trình bày).</div>
+  </div>
+</section>
+
+<!-- Câu 12 -->
+<section class="q" id="cau-12" data-ch="5" data-short="Cấu trúc bản câu hỏi điển hình">
+  <div class="q-head"><span class="q-num">Câu 12</span><h3>Phân tích các thành phần cấu trúc của một bản câu hỏi điển hình. Nêu rõ vai trò của câu hỏi định tính và câu hỏi hâm nóng trong cấu trúc đó.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>5 phần:</b> (1) mở đầu / câu hỏi hướng dẫn; (2) câu hỏi định tính; (3) câu hỏi hâm nóng; (4) câu hỏi đặc thù; (5) câu hỏi phụ. Kèm phần thông tin hành chính.</li>
+    <li><b>Câu hỏi định tính:</b> chỉ rõ đối tượng cần phỏng vấn, loại người không có kiến thức về vấn đề (sàng lọc).</li>
+    <li><b>Câu hỏi hâm nóng:</b> gợi nhớ thông tin, tập trung vào chủ đề, tránh cảm xúc đột ngột khi vào chủ đề quá nhanh.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Các thành phần cấu trúc <span class="chip slide">Slide</span></h4>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:24%">Thành phần</th><th>Vai trò</th><th style="width:30%">Ví dụ</th></tr>
+      <tr><td><b>(1) Phần mở đầu / câu hỏi hướng dẫn</b></td><td>Mở đầu cuộc phỏng vấn thuận tiện, khởi đầu chuỗi câu trả lời, <b>gây thiện cảm</b>. Nên có đoạn ngắn giới thiệu mục đích và <b>cam kết bảo mật</b>.</td><td>"Xin chào, chúng tôi là sinh viên ĐH…, đang nghiên cứu về… Mọi thông tin chỉ dùng cho mục đích nghiên cứu."</td></tr>
+      <tr><td><b>(2) Câu hỏi định tính</b></td><td><b>Chỉ rõ đối tượng cần phỏng vấn</b>, tránh phỏng vấn người không có kiến thức về vấn đề.</td><td>"Trong 3 tháng qua bạn có mua trà sữa không?" → Không: <i>dừng phỏng vấn</i>.</td></tr>
+      <tr><td><b>(3) Câu hỏi hâm nóng</b></td><td><b>Gợi nhớ thông tin</b>, giúp tập trung vào chủ đề, tránh cảm xúc đột ngột khi vào chủ đề quá nhanh.</td><td>"Bạn biết những thương hiệu trà sữa nào?"</td></tr>
+      <tr><td><b>(4) Câu hỏi đặc thù</b></td><td>Đi vào <b>chủ đề nghiên cứu chính</b>: mức độ sử dụng, địa điểm mua, cảm nhận chất lượng, động cơ…</td><td>"Bạn đánh giá chất lượng trà sữa X thế nào?" (thang 1–5)</td></tr>
+      <tr><td><b>(5) Câu hỏi phụ</b></td><td>Thu thêm thông tin <b>nhân khẩu học</b>: giới tính, tuổi, nghề nghiệp, thu nhập… để phân tích theo nhóm. Đặt ở cuối vì có thể nhạy cảm.</td><td>"Xin cho biết độ tuổi của bạn: <span class="cb"></span> 18–22 <span class="cb"></span> 23–30…"</td></tr>
+    </table></div>
+    <p><b>Phần thông tin hành chính</b> (khoảng trống thích hợp): họ tên, địa chỉ, số điện thoại người trả lời, ngày phỏng vấn; thời gian bắt đầu và kết thúc; chữ ký của đáp viên và các cá nhân liên quan; ngày, giờ cuộc phỏng vấn có hiệu lực. Kết thúc bằng <b>lời cảm ơn</b>.</p>
+
+    <h4>2. Vai trò của câu hỏi định tính</h4>
+    <ul>
+      <li>Đóng vai trò <b>"bộ lọc"</b> (câu hỏi gạn lọc, screening): xác định người trả lời có đúng là <b>đối tượng nghiên cứu</b> không.</li>
+      <li>Bảo đảm dữ liệu thu được <b>chính xác, có giá trị</b>, vì người không dùng sản phẩm thì không thể đánh giá sản phẩm.</li>
+      <li><b>Tiết kiệm thời gian và chi phí</b>: không phỏng vấn tràn lan người không liên quan.</li>
+      <li>Có thể dùng để <b>phân luồng</b>: người đã dùng sản phẩm trả lời phần A, người chưa dùng trả lời phần B.</li>
+    </ul>
+    <h4>3. Vai trò của câu hỏi hâm nóng</h4>
+    <ul>
+      <li><b>Khởi động</b> tâm lý: dẫn dắt người trả lời từ từ vào chủ đề, tạo cảm giác thoải mái.</li>
+      <li><b>Gợi nhớ thông tin</b> liên quan (thương hiệu, trải nghiệm mua) để các câu đặc thù sau được trả lời chính xác hơn.</li>
+      <li><b>Tránh cảm xúc đột ngột</b>: hỏi ngay câu khó hoặc riêng tư dễ khiến người trả lời bối rối hoặc từ chối.</li>
+      <li>Thường là câu hỏi <b>dễ, chung chung, không nhạy cảm</b>.</li>
+    </ul>
+    <div class="tip box"><span class="lbl">Mẹo nhớ trình tự</span><b>"Chào – Lọc – Khởi động – Vào việc – Hỏi thêm"</b>, tức đi từ dễ đến khó, từ chung đến riêng, câu nhạy cảm để cuối.</div>
+  </div>
+</section>
+
+<!-- Câu 13 -->
+<section class="q" id="cau-13" data-ch="5" data-short="Khắc phục câu hỏi nhạy cảm">
+  <div class="q-head"><span class="q-num">Câu 13</span><h3>Giải thích cách thức nhà nghiên cứu có thể khắc phục khi gặp các câu hỏi mà người trả lời không sẵn lòng trả lời (ví dụ: các câu hỏi nhạy cảm).</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 4 cách (slide) và các cách bổ sung</span><ul>
+    <li>Mở đầu bằng đoạn văn nêu rõ <b>mục đích</b> và <b>cam kết giữ bí mật</b>.</li>
+    <li>Đặt câu hỏi nhạy cảm ở <b>cuối</b> bảng hỏi; kết thúc bằng lời cảm ơn.</li>
+    <li>Điều tra <b>gửi thư, ẩn danh</b> (không cần tên, địa chỉ).</li>
+    <li>Dùng <b>câu hỏi gián tiếp</b>, ví dụ hỏi chi tiêu thay vì thu nhập.</li>
+    <li>Bổ sung: hỏi theo <b>khoảng</b>; hỏi qua <b>ngôi thứ ba</b>; dùng <b>thẻ đáp án</b>; dùng từ ngữ nhẹ nhàng.</li>
+  </ul></div>
+  <div class="detail">
+    <p>Câu hỏi nhạy cảm là câu đụng đến thu nhập, tuổi tác, sức khỏe, thói quen xấu (hút thuốc, rượu bia), quan điểm chính trị, đời tư… Người trả lời thường <b>từ chối</b> hoặc <b>trả lời không trung thực</b> (nói theo chuẩn mực xã hội), làm dữ liệu sai lệch.</p>
+    <h4>Các cách khắc phục <span class="chip slide">Slide</span></h4>
+    <ol>
+      <li><b>Mở đầu bằng một đoạn văn ngắn gọn</b> nêu rõ mục đích nghiên cứu và <b>đảm bảo giữ bí mật</b> câu trả lời, giúp người trả lời yên tâm.</li>
+      <li><b>Đặt câu hỏi nhạy cảm ở phía cuối</b> bản câu hỏi. Lúc đó người trả lời đã quen và có thiện cảm; nếu họ từ chối thì cũng không ảnh hưởng các câu trước. Kết thúc bằng <b>lời cảm ơn</b> đã dành thời gian tham gia.</li>
+      <li><b>Điều tra bằng cách gửi thư và không cần cho biết tên, địa chỉ</b> (ẩn danh), để người trả lời không bị lộ danh tính.</li>
+      <li><b>Dùng câu hỏi gián tiếp</b>, ví dụ thay vì hỏi về <b>thu nhập</b> thì hỏi sang <b>chi tiêu</b>.</li>
+    </ol>
+    <h4>Các cách bổ sung <span class="chip add">Bổ sung</span></h4>
+    <div class="tbl-wrap"><table>
+      <tr><th>Cách</th><th>Ví dụ</th></tr>
+      <tr><td><b>Hỏi theo khoảng</b> thay vì con số chính xác</td><td>"Thu nhập của bạn thuộc khoảng nào? <span class="cb"></span> &lt;5 tr <span class="cb"></span> 5–10 tr <span class="cb"></span> 10–20 tr <span class="cb"></span> &gt;20 tr"</td></tr>
+      <tr><td><b>Hỏi qua ngôi thứ ba</b> (kỹ thuật phóng chiếu)</td><td>"Theo bạn, vì sao <i>nhiều sinh viên</i> hay mua bài luận trên mạng?" thay vì "Bạn có mua bài luận không?"</td></tr>
+      <tr><td><b>Dùng thẻ đáp án</b> (show card) đánh mã A, B, C…</td><td>Người trả lời chỉ cần nói "Mức C" thay vì nói to con số thu nhập.</td></tr>
+      <tr><td><b>Dùng từ ngữ nhẹ nhàng, hợp thức hóa hành vi</b></td><td>"Nhiều người thỉnh thoảng quên trả nợ thẻ tín dụng đúng hạn. Bạn đã từng gặp trường hợp này chưa?"</td></tr>
+      <tr><td><b>Cho người trả lời tự điền</b> (online, phiếu kín)</td><td>Khảo sát ẩn danh qua Google Form; phiếu bỏ vào hộp niêm phong.</td></tr>
+      <tr><td><b>Có phương án "Không muốn trả lời"</b></td><td>Tránh việc người trả lời bỏ ngang cả bảng hỏi.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- Câu 14 -->
+<section class="q" id="cau-14" data-ch="5" data-short="Số lượng mục trong thang điều mục">
+  <div class="q-head"><span class="q-num">Câu 14</span><h3>Đối với dạng câu hỏi sử dụng thang theo "điều mục", cần lưu ý gì về số lượng mục lựa chọn để bảng hỏi đạt hiệu quả tốt nhất?</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 3 lưu ý</span><ul>
+    <li>Số mục <b>tùy thuộc mục tiêu nghiên cứu và phân tích</b>.</li>
+    <li><b>Không nên có quá nhiều</b> lựa chọn: <b>5 hoặc 6 mục</b> là phù hợp.</li>
+    <li>Số mục <b>thuận lợi và bất thuận lợi nên ngang nhau</b>, tránh làm câu trả lời nghiêng về một phía.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Lưu ý về số lượng mục <span class="chip slide">Slide</span></h4>
+    <ul>
+      <li><b>Tùy mục tiêu nghiên cứu và phân tích:</b> cần phân biệt tinh tế thì dùng nhiều mục hơn; chỉ cần biết xu hướng chung thì dùng ít mục.</li>
+      <li><b>Không nên có quá nhiều lựa chọn:</b> quá nhiều mục khiến người trả lời khó phân biệt (ví dụ "khá hài lòng" và "tương đối hài lòng" khác nhau thế nào?), mất thời gian và dễ chọn bừa. Quá ít thì không đủ phân biệt mức độ. <b>5 hoặc 6 mục là phù hợp.</b></li>
+      <li><b>Cân bằng mục thuận lợi và bất thuận lợi:</b> số mục tích cực bằng số mục tiêu cực để không đặt nặng câu trả lời về một phía (tránh định kiến).</li>
+    </ul>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide: đánh giá chất lượng mì Hảo Hảo</span>
+      <span class="bad">Chưa cân bằng:</span> <span class="cb"></span> Tuyệt <span class="cb"></span> Rất tốt <span class="cb"></span> Tốt <span class="cb"></span> Khá <span class="cb"></span> Trung bình. Bốn mục tích cực, không có mục tiêu cực nào, nên người trả lời bị đẩy về phía "tốt".<br>
+      <span class="good">Cân bằng hơn:</span> <span class="cb"></span> Rất tốt <span class="cb"></span> Tốt <span class="cb"></span> Trung bình <span class="cb"></span> Kém <span class="cb"></span> Rất kém (2 tích cực – 1 trung lập – 2 tiêu cực).
+    </div>
+    <div class="addbox box"><span class="lbl">Bổ sung: số lẻ hay số chẵn?</span>
+      <ul>
+        <li><b>Số lẻ (5, 7):</b> có điểm giữa "Bình thường/Trung lập", phù hợp khi người trả lời có thể thật sự trung lập. Đây là cách phổ biến nhất (Likert 5 điểm).</li>
+        <li><b>Số chẵn (4, 6):</b> không có điểm giữa, <b>buộc</b> người trả lời nghiêng về một phía. Dùng khi muốn tránh việc nhiều người chọn "trung lập" cho an toàn.</li>
+        <li>Nhiều giáo trình (Malhotra) khuyến nghị khoảng <b>5–7 mục</b> (tối đa khoảng 9) để cân bằng giữa độ chi tiết và khả năng phân biệt của người trả lời.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 15 -->
+<section class="q" id="cau-15" data-ch="5" data-short="Kiểm nghiệm thử bảng hỏi (Bước 7)">
+  <div class="q-head"><span class="q-num">Câu 15</span><h3>Việc kiểm tra, kiểm nghiệm thử bảng câu hỏi (Bước 7) có vai trò như thế nào trước khi tiến hành phỏng vấn chính thức? Cần kiểm tra những yếu tố gì?</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Vai trò:</b> phát hiện và sửa lỗi bảng hỏi <b>trước</b> khi điều tra chính thức, tránh tốn chi phí và sai số; ước tính thời gian phỏng vấn.</li>
+    <li><b>Cách làm:</b> thử trên một <b>mẫu nhỏ</b>.</li>
+    <li><b>Kiểm tra 4 yếu tố:</b> đáp viên có hiểu và trả lời được không; đáp viên có thực hiện tốt không; thông tin có ghi nhận tốt không; thời gian cần thiết là bao lâu.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Vai trò</h4>
+    <ul>
+      <li><b>"Chạy thử" trước khi làm thật:</b> lỗi trong bảng hỏi (từ ngữ khó hiểu, thiếu phương án, nhảy câu sai…) được phát hiện khi chi phí sửa còn thấp.</li>
+      <li><b>Nâng cao chất lượng dữ liệu:</b> giảm sai số do người trả lời hiểu sai hoặc bỏ trống, tức giảm sai số không do lấy mẫu (xem <a href="#cau-18">Câu 18</a>).</li>
+      <li><b>Tiết kiệm chi phí và thời gian:</b> một lỗi phát hiện sau khi đã phỏng vấn hàng trăm người có thể buộc phải điều tra lại.</li>
+      <li><b>Ước lượng thời gian</b> phỏng vấn để lập kế hoạch nhân sự và ngân sách.</li>
+      <li><b>Kiểm tra kỹ năng</b> của phỏng vấn viên và tính khả thi của phương pháp thu thập.</li>
+    </ul>
+    <h4>2. Những yếu tố cần kiểm tra <span class="chip slide">Slide</span></h4>
+    <p>Thử trên một mẫu nhỏ, sau đó xem xét:</p>
+    <ol>
+      <li><b>Đáp viên có hiểu và trả lời được bản câu hỏi không?</b></li>
+      <li><b>Đáp viên có thực hiện tốt không?</b> (trả lời đúng cách, không bỏ sót, không bỏ ngang)</li>
+      <li><b>Thông tin có được ghi nhận tốt không?</b></li>
+      <li><b>Thời gian cần thiết</b> để tiến hành phỏng vấn/điều tra là bao lâu?</li>
+    </ol>
+    <div class="addbox box"><span class="lbl">Bổ sung: checklist khi thử nghiệm</span>
+      <ul>
+        <li>Từ ngữ có gây hiểu lầm, có từ chuyên môn khó hiểu không?</li>
+        <li>Phương án trả lời đã <b>bao quát hết</b> và <b>không chồng lấn</b> chưa?</li>
+        <li>Thứ tự câu hỏi có hợp lý, chỉ dẫn nhảy câu có đúng không?</li>
+        <li>Có câu hỏi nào nhiều người từ chối hoặc chọn "Khác" không?</li>
+        <li>Dữ liệu có <b>mã hóa và nhập liệu</b> thuận tiện không?</li>
+        <li>Quy mô thử thường khoảng <b>15–30 người</b> có đặc điểm giống đối tượng nghiên cứu, thường chọn theo cách <b>thuận tiện</b> (xem <a href="#cau-19">Câu 19</a>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CHƯƠNG 6 ======================= -->
+<div class="chapter c6"><span class="badge">CHƯƠNG 6</span><h2>Chọn mẫu nghiên cứu</h2></div>
+
+<!-- Câu 16 -->
+<section class="q" id="cau-16" data-ch="6" data-short="Vì sao phải lấy mẫu">
+  <div class="q-head"><span class="q-num">Câu 16</span><h3>Trình bày các lý do chính khiến nhà nghiên cứu marketing phải tiến hành lấy mẫu thay vì thu thập dữ liệu từ toàn bộ tổng thể.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời: 5 lý do</span><ul>
+    <li><b>Yêu cầu thời gian</b> (cần kết quả nhanh).</li>
+    <li><b>Chi phí</b> (điều tra toàn bộ rất tốn kém).</li>
+    <li><b>Ý nghĩa vấn đề nghiên cứu</b> (mẫu đại diện là đủ cho mục tiêu).</li>
+    <li><b>Độ tin cậy của dữ liệu</b> (mẫu nhỏ kiểm soát tốt hơn, ít sai sót).</li>
+    <li><b>Tổng thể là vô hạn</b> (không thể điều tra hết).</li>
+  </ul></div>
+  <div class="detail">
+    <p>Các lý do theo slide <span class="chip slide">Slide</span>, kèm giải thích:</p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:24%">Lý do</th><th>Giải thích</th></tr>
+      <tr><td><b>1. Yêu cầu thời gian</b></td><td>Thị trường thay đổi nhanh, doanh nghiệp cần thông tin kịp thời để ra quyết định. Điều tra toàn bộ tổng thể mất quá nhiều thời gian; khi có kết quả thì thông tin đã lỗi thời.</td></tr>
+      <tr><td><b>2. Chi phí</b></td><td>Điều tra toàn bộ (tổng điều tra) cần rất nhiều nhân lực, phiếu, đi lại, xử lý dữ liệu. Lấy mẫu giảm mạnh chi phí mà vẫn cho kết quả đáng tin cậy.</td></tr>
+      <tr><td><b>3. Ý nghĩa vấn đề nghiên cứu</b></td><td>Nhiều vấn đề marketing không đòi hỏi độ chính xác tuyệt đối. Một mẫu đại diện đủ để nắm xu hướng (ví dụ tỷ lệ khách hàng hài lòng khoảng 70%), nên điều tra toàn bộ là không cần thiết.</td></tr>
+      <tr><td><b>4. Độ tin cậy của dữ liệu</b></td><td>Với mẫu nhỏ, nhà nghiên cứu <b>kiểm soát chất lượng</b> tốt hơn: chọn và đào tạo phỏng vấn viên kỹ, giám sát chặt, xử lý cẩn thận. Tổng điều tra quy mô lớn dễ phát sinh <b>sai số không do lấy mẫu</b> (ghi chép, nhập liệu…), có khi kém tin cậy hơn.</td></tr>
+      <tr><td><b>5. Tổng thể là vô hạn</b></td><td>Có những tổng thể không xác định được hết hoặc vô hạn (ví dụ "người tiêu dùng tiềm năng", sản phẩm sản xuất liên tục), nên chỉ có thể nghiên cứu qua mẫu.</td></tr>
+    </table></div>
+    <div class="addbox box"><span class="lbl">Bổ sung</span>Thêm một lý do quan trọng: <b>kiểm tra mang tính phá hủy</b>. Khi kiểm tra chất lượng bánh kẹo, bóng đèn, đồ hộp…, kiểm tra xong là sản phẩm bị hủy, nên không thể kiểm tra toàn bộ lô hàng mà bắt buộc phải lấy mẫu.</div>
+  </div>
+</section>
+
+<!-- Câu 17 -->
+<section class="q" id="cau-17" data-ch="6" data-short="Tổng thể & quy trình lấy mẫu 5 bước">
+  <div class="q-head"><span class="q-num">Câu 17</span><h3>Nêu khái niệm Tổng thể nghiên cứu và trình bày quy trình lấy mẫu nghiên cứu gồm 5 bước cơ bản.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Tổng thể:</b> tập hợp các phần tử cần nghiên cứu về một số đặc trưng (dấu hiệu) nào đó.</li>
+    <li><b>5 bước:</b> (1) xác định tổng thể → (2) xác định cấu trúc (khung) của tổng thể → (3) chọn phương pháp lấy mẫu → (4) xác định kích thước mẫu → (5) xác định các phần tử của mẫu.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm tổng thể nghiên cứu <span class="chip slide">Slide</span></h4>
+    <p><b>Tổng thể</b> là một tập hợp các phần tử cần nghiên cứu về các đặc trưng (dấu hiệu) nào đó. Tổng thể có thể là <b>một lô sản phẩm, một tập hợp dân cư hoặc một vùng</b>…</p>
+    <div class="ex box"><span class="lbl">Ví dụ</span>Nghiên cứu mức hài lòng của sinh viên với căng tin trường thì tổng thể là <b>toàn bộ sinh viên đang học tại trường</b>. Mẫu là một nhóm sinh viên được chọn ra để khảo sát.</div>
+    <p class="addbox box"><span class="lbl">Bổ sung</span><b>Mẫu</b> là một bộ phận của tổng thể được chọn ra để nghiên cứu, từ đó suy rộng cho tổng thể. <b>Khung mẫu</b> là danh sách các phần tử của tổng thể dùng để chọn mẫu (ví dụ danh sách sinh viên của phòng đào tạo).</p>
+
+    <h4>2. Quy trình lấy mẫu 5 bước <span class="chip slide">Slide</span></h4>
+    <div class="flow c6">
+      <div class="st"><b>Bước 1</b>Xác định tổng thể</div>
+      <div class="st"><b>Bước 2</b>Thiết lập khung / cấu trúc tổng thể</div>
+      <div class="st"><b>Bước 3</b>Chọn phương pháp lấy mẫu (xác suất / phi xác suất)</div>
+      <div class="st"><b>Bước 4</b>Xác định kích thước mẫu</div>
+      <div class="st"><b>Bước 5</b>Chọn các phần tử mẫu</div>
+    </div>
+    <ol>
+      <li><b>Xác định tổng thể:</b> tập hợp phần tử cần nghiên cứu là gì (ai, ở đâu, khi nào).</li>
+      <li><b>Xác định cấu trúc của tổng thể:</b> tổng thể gồm những phần tử nào; cơ cấu phân bố và tỷ trọng các phần tử.</li>
+      <li><b>Chọn phương pháp lấy mẫu:</b> lấy mẫu xác suất (ngẫu nhiên) hoặc phi xác suất, tùy đối tượng nghiên cứu, nguồn tài chính, thời gian, khả năng chuyên môn của nhà nghiên cứu.</li>
+      <li><b>Xác định kích thước mẫu:</b> kích thước mẫu liên quan đến độ tin cậy của dữ liệu và chi phí. Mẫu càng lớn thì độ tin cậy càng cao nhưng chi phí càng tăng.</li>
+      <li><b>Xác định các phần tử của mẫu:</b> mẫu gồm những phần tử nào; phân bố của chúng (địa chỉ, địa bàn cụ thể).</li>
+    </ol>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide (Bước 5)</span>Nghiên cứu sự hài lòng của người dân với dịch vụ y tế tại TP.HCM. Phần tử: Nam – Nữ; Nội thành – Ngoại thành; Sinh viên – Cán bộ. Địa bàn: TP.HCM, 5.000 nội thành và 3.000 ngoại thành. Cơ cấu giới tính 50% nam – 50% nữ; nghề nghiệp 50% sinh viên – 50% cán bộ.</div>
+    <p class="see">Phân tích sâu hơn từng bước xem <a href="#cau-28">Câu 28</a>.</p>
+  </div>
+</section>
+
+<!-- Câu 18 -->
+<section class="q" id="cau-18" data-ch="6" data-short="Sai số do lấy mẫu vs không do lấy mẫu">
+  <div class="q-head"><span class="q-num">Câu 18</span><h3>Phân biệt rõ ràng giữa Sai số do lấy mẫu và Sai số không do lấy mẫu. Giải thích mối quan hệ giữa kích thước mẫu và sự thay đổi của hai loại sai số này.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Sai số do lấy mẫu:</b> do mẫu không hoàn toàn đại diện cho đặc trưng của tổng thể (lệch tỷ lệ nam–nữ, cỡ mẫu quá nhỏ…).</li>
+    <li><b>Sai số không do lấy mẫu:</b> mọi sai sót còn lại (ghi nhận thông tin, truyền thông, xử lý dữ liệu…).</li>
+    <li><b>Quan hệ:</b> kích thước mẫu tăng thì sai số do lấy mẫu <b>giảm</b>, nhưng sai số không do lấy mẫu có nguy cơ <b>tăng</b>.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Phân biệt <span class="chip slide">Slide</span></h4>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:20%">Tiêu chí</th><th>Sai số do lấy mẫu</th><th>Sai số không do lấy mẫu</th></tr>
+      <tr><td>Khái niệm</td><td>Sai số do việc chọn mẫu <b>không hoàn toàn đại diện</b> (tiêu biểu) cho các đặc trưng của tổng thể.</td><td><b>Toàn bộ những sai sót có thể có ngoại trừ sai số lấy mẫu</b>.</td></tr>
+      <tr><td>Nguồn gốc</td><td>Bản thân việc <b>chỉ nghiên cứu một phần</b> thay vì toàn bộ; cách chọn mẫu.</td><td>Quá trình <b>thu thập và xử lý</b>: thiết kế bảng hỏi, phỏng vấn, ghi chép, nhập liệu, người trả lời không trung thực, từ chối trả lời…</td></tr>
+      <tr><td>Ví dụ</td><td>Chênh lệch tỷ lệ nam–nữ so với tổng thể; cỡ mẫu quá nhỏ.</td><td>Sai số do ghi nhận thông tin, do truyền thông, do xử lý dữ liệu.</td></tr>
+      <tr><td>Xảy ra trong tổng điều tra?</td><td>Không. Điều tra toàn bộ thì không có sai số này.</td><td>Có. Xảy ra cả khi điều tra toàn bộ.</td></tr>
+      <tr><td>Đo lường</td><td><span class="chip add">Bổ sung</span> Ước lượng được bằng thống kê (với mẫu xác suất), thể hiện qua sai số chuẩn, khoảng tin cậy.</td><td>Khó đo lường, chỉ hạn chế được bằng kiểm soát chất lượng.</td></tr>
+      <tr><td>Cách giảm</td><td>Tăng kích thước mẫu; chọn phương pháp lấy mẫu phù hợp (phân tầng…).</td><td>Thiết kế bảng hỏi tốt, thử nghiệm bảng hỏi, đào tạo và giám sát phỏng vấn viên, kiểm tra nhập liệu.</td></tr>
+    </table></div>
+
+    <h4>2. Mối quan hệ với kích thước mẫu</h4>
+    <ul>
+      <li><b>Kích thước mẫu tăng thì sai số do lấy mẫu giảm:</b> mẫu càng lớn càng gần tổng thể nên càng đại diện. <span class="chip add">Bổ sung</span> Sai số chuẩn tỷ lệ với <b>1/√n</b>: muốn giảm sai số một nửa phải tăng mẫu gấp 4 lần.</li>
+      <li><b>Kích thước mẫu tăng thì sai số không do lấy mẫu có nguy cơ tăng:</b> mẫu lớn cần nhiều phỏng vấn viên (khó đào tạo đồng đều), nhiều phiếu (dễ ghi sai, nhập sai), giám sát khó hơn.</li>
+      <li><b>Hệ quả:</b> mẫu <b>không phải càng lớn càng tốt</b>. Cần chọn kích thước sao cho <b>tổng sai số</b> nhỏ nhất trong giới hạn chi phí.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 560 260" width="100%" style="max-width:560px" role="img" aria-label="Minh họa: sai số do lấy mẫu giảm, sai số không do lấy mẫu tăng khi kích thước mẫu tăng">
+        <line x1="60" y1="215" x2="530" y2="215" stroke="#9aa1b0" stroke-width="1.2"/>
+        <line x1="60" y1="20" x2="60" y2="215" stroke="#9aa1b0" stroke-width="1.2"/>
+        <text x="530" y="240" text-anchor="end" font-size="13" fill="#5d6678">Kích thước mẫu (n) →</text>
+        <text x="20" y="118" font-size="13" fill="#5d6678" transform="rotate(-90 20 118)" text-anchor="middle">Mức sai số</text>
+        <path d="M75,30 C130,140 220,178 520,195" fill="none" stroke="#3f46c8" stroke-width="2.5"/>
+        <path d="M75,200 C200,192 360,150 520,70" fill="none" stroke="#b2541a" stroke-width="2.5"/>
+        <path d="M75,45 C150,150 250,168 300,165 C380,160 450,140 520,85" fill="none" stroke="#1c2230" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="420" y="188" font-size="13" fill="#3f46c8" font-weight="600">Sai số do lấy mẫu</text>
+        <text x="360" y="105" font-size="13" fill="#b2541a" font-weight="600">Sai số không do lấy mẫu</text>
+        <text x="255" y="155" font-size="13" fill="#1c2230" font-weight="600">Tổng sai số</text>
+        <circle cx="290" cy="166" r="4" fill="#1c2230"/>
+      </svg>
+      <figcaption>Hình minh họa khái niệm (không phải số liệu thực): tổng sai số thấp nhất ở một kích thước mẫu "vừa đủ".</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Câu 19 -->
+<section class="q" id="cau-19" data-ch="6" data-short="Phi xác suất & khi nào lấy mẫu thuận tiện">
+  <div class="q-head"><span class="q-num">Câu 19</span><h3>Phân tích các phương pháp lấy mẫu Phi xác suất phổ biến. Khi nào nên áp dụng Lấy mẫu thuận tiện và phương pháp này có những hạn chế nào?</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Các phương pháp phi xác suất:</b> thuận tiện; tích lũy nhanh (quả bóng tuyết); phán đoán. Bổ sung: định mức (hạn ngạch).</li>
+    <li><b>Lấy mẫu thuận tiện dùng khi:</b> điều tra thử, khảo sát sơ bộ, kiểm tra bảng hỏi, nghiên cứu khám phá, ít thời gian và kinh phí.</li>
+    <li><b>Hạn chế:</b> không quan tâm tính đại diện, <b>không dùng để suy rộng</b> cho tổng thể, dễ thiên lệch, không ước lượng được sai số.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Các phương pháp lấy mẫu phi xác suất phổ biến</h4>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:18%">Phương pháp</th><th>Khái niệm</th><th>Ví dụ</th><th style="width:22%">Phạm vi áp dụng</th></tr>
+      <tr><td><b>Thuận tiện</b> <span class="chip slide">Slide</span></td><td>Chỉ tính đến việc "thuận tiện" (dễ tiếp cận), <b>không chú ý tính đại diện</b>.</td><td>Lấy 20 hộ gia đình gần nơi nghiên cứu để khảo sát thử bảng hỏi mới.</td><td>Điều tra thử, khảo sát sơ bộ; không suy rộng.</td></tr>
+      <tr><td><b>Tích lũy nhanh</b> (quả bóng tuyết) <span class="chip slide">Slide</span></td><td>Đơn vị ban đầu chọn theo xác suất; đơn vị bổ sung chọn <b>dựa vào các đơn vị ban đầu</b> (được giới thiệu).</td><td>Chọn ngẫu nhiên 10 trong 300 VĐV bóng chuyền, mỗi người giới thiệu thêm 2 VĐV.</td><td>Nghiên cứu chuyên biệt, phần tử rất khó xác định; suy rộng được nhưng sai số lớn.</td></tr>
+      <tr><td><b>Phán đoán</b> <span class="chip slide">Slide</span></td><td>Nhà nghiên cứu "phán đoán" rằng các phần tử được chọn <b>đại diện cho tổng thể</b> theo một tiêu chuẩn nào đó.</td><td>Chọn 3 nhóm nhân viên bán hàng đại diện cho 3 cấp chuyên môn cao, trung, thấp.</td><td>Khi dấu hiệu đặc trưng của phần tử đã khá rõ ràng.</td></tr>
+      <tr><td><b>Định mức</b> (hạn ngạch, quota) <span class="chip add">Bổ sung</span></td><td>Chia tổng thể theo đặc điểm (giới, tuổi…) và đặt <b>chỉ tiêu số lượng</b> cho từng nhóm; trong mỗi nhóm chọn theo thuận tiện.</td><td>Phỏng vấn 200 người: 100 nam, 100 nữ; mỗi giới 50% dưới 30 tuổi.</td><td>Khi muốn mẫu có cơ cấu giống tổng thể mà không có khung mẫu.</td></tr>
+    </table></div>
+
+    <h4>2. Khi nào nên áp dụng lấy mẫu thuận tiện?</h4>
+    <ul>
+      <li><b>Điều tra thử hoặc khảo sát sơ bộ</b> <span class="chip slide">Slide</span>, ví dụ kiểm tra bảng hỏi mới soạn (Bước 7 thiết kế bảng hỏi).</li>
+      <li><b>Nghiên cứu khám phá:</b> tìm ý tưởng, hình thành giả thuyết, chưa cần kết luận cho tổng thể.</li>
+      <li>Khi <b>thời gian và kinh phí hạn chế</b>, hoặc <b>không có khung mẫu</b>.</li>
+      <li>Khi tổng thể khá <b>đồng nhất</b> về đặc điểm cần nghiên cứu.</li>
+    </ul>
+    <h4>3. Hạn chế của lấy mẫu thuận tiện</h4>
+    <ul>
+      <li><b>Không chú ý tính đại diện</b>, nên <b>không dùng để suy rộng cho tổng thể</b>. <span class="chip slide">Slide</span></li>
+      <li><b>Thiên lệch chọn mẫu</b>: người dễ tiếp cận (bạn bè, người gần trường, khách đúng giờ đó) có thể khác hẳn tổng thể.</li>
+      <li><b>Không ước lượng được sai số lấy mẫu</b> bằng thống kê vì không biết xác suất chọn của từng phần tử.</li>
+      <li>Kết quả <b>phụ thuộc chủ quan</b> vào nơi và thời điểm lấy mẫu.</li>
+    </ul>
+    <div class="ex box"><span class="lbl">Ví dụ về thiên lệch</span>Khảo sát "mức độ dùng ví điện tử của người Việt" bằng cách hỏi sinh viên trong lớp sẽ cho tỷ lệ cao hơn nhiều so với thực tế, vì sinh viên là nhóm dùng công nghệ nhiều.</div>
+  </div>
+</section>
+
+<!-- Câu 20 -->
+<section class="q" id="cau-20" data-ch="6" data-short="Lấy mẫu phán đoán">
+  <div class="q-head"><span class="q-num">Câu 20</span><h3>Thế nào là Lấy mẫu phán đoán? Nêu ví dụ minh họa về việc áp dụng phương pháp này và chỉ ra phạm vi ứng dụng.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> nhà nghiên cứu dựa vào hiểu biết của mình để "phán đoán" rằng các phần tử được chọn đại diện cho tổng thể theo một tiêu chuẩn nào đó.</li>
+    <li><b>Ví dụ:</b> chọn 3 nhóm nhân viên bán hàng đại diện 3 cấp chuyên môn cao, trung, thấp.</li>
+    <li><b>Phạm vi:</b> khi dấu hiệu đặc trưng cần nghiên cứu ở các phần tử đã khá rõ ràng.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Lấy mẫu phán đoán</b> (lấy mẫu có chủ đích, judgment/purposive sampling) là cách lấy mẫu mà nhà nghiên cứu <b>"phán đoán"</b> rằng các phần tử được chọn sẽ <b>đại diện cho tổng thể theo một tiêu chuẩn nào đó</b>. Việc chọn dựa trên <b>kinh nghiệm, hiểu biết chuyên môn</b> của nhà nghiên cứu, không ngẫu nhiên.</p>
+    <h4>2. Ví dụ minh họa</h4>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide</span>Nghiên cứu 3 loại nhân viên bán hàng (bậc cao, trung, thấp). Nhà nghiên cứu chọn ra 3 nhóm nhân viên và <b>phán đoán</b> rằng 3 nhóm đó đại diện cho 3 cấp độ chuyên môn của nhân viên bán hàng.</div>
+    <div class="ex box"><span class="lbl">Ví dụ khác <span class="chip add">Bổ sung</span></span>
+      <ul>
+        <li>Thử nghiệm sản phẩm mới: chọn vài siêu thị mà nhà nghiên cứu cho là <b>"tiêu biểu"</b> cho thị trường (quy mô vừa, khách hàng đa dạng) để bán thử.</li>
+        <li>Phỏng vấn chuyên gia: chọn các nhà quản lý marketing có kinh nghiệm trên 10 năm để dự báo xu hướng ngành.</li>
+        <li>Chọn các KOL có nhiều người theo dõi trong ngành mỹ phẩm để tìm hiểu xu hướng làm đẹp.</li>
+      </ul>
+    </div>
+    <h4>3. Phạm vi ứng dụng</h4>
+    <ul>
+      <li><b>Chỉ áp dụng khi các dấu hiệu về đặc trưng cần nghiên cứu ở các phần tử được chọn đã khá rõ ràng.</b> <span class="chip slide">Slide</span></li>
+      <li>Nghiên cứu <b>chuyên gia</b>, nghiên cứu <b>định tính</b> (phỏng vấn sâu, thảo luận nhóm), <b>thử nghiệm thị trường</b>.</li>
+      <li>Khi tổng thể nhỏ, đặc biệt hoặc cần người có kiến thức chuyên sâu.</li>
+    </ul>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul><li>Nhanh, rẻ, chọn đúng người "có thông tin".</li><li>Tận dụng kinh nghiệm của nhà nghiên cứu.</li></ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul><li>Phụ thuộc <b>chủ quan</b>: phán đoán sai thì mẫu sai.</li><li>Không ước lượng được sai số; hạn chế khi suy rộng.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 21 -->
+<section class="q" id="cau-21" data-ch="6" data-short="Lấy mẫu có hệ thống">
+  <div class="q-head"><span class="q-num">Câu 21</span><h3>Trình bày nguyên tắc và cách thức thực hiện của phương pháp Lấy mẫu có hệ thống. Nêu ưu điểm và nhược điểm chính của phương pháp này.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Nguyên tắc:</b> phần tử đầu tiên chọn ngẫu nhiên, sau đó cứ cách <b>k</b> đơn vị chọn một phần tử (k là khoảng cách lấy mẫu).</li>
+    <li><b>Cách làm:</b> (1) tính k = N / n; (2) chọn phần tử đầu ngẫu nhiên (trong toàn tổng thể hoặc trong k phần tử đầu); (3) chọn lần lượt r, r+k, r+2k…</li>
+    <li><b>Ưu:</b> tính đại diện tốt hơn ngẫu nhiên đơn thuần; dễ làm.</li>
+    <li><b>Nhược:</b> nếu danh sách có tính <b>tuần hoàn</b> với chu kỳ đúng bằng k thì mẫu mất tính đại diện.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Nguyên tắc <span class="chip slide">Slide</span></h4>
+    <p><b>Lấy mẫu có hệ thống</b> là cách lấy mẫu mà <b>đơn vị đầu tiên được chọn ngẫu nhiên</b>, sau đó <b>cứ cách k đơn vị lại chọn một phần tử</b> (k gọi là khoảng cách lấy mẫu).</p>
+    <h4>2. Cách thức thực hiện</h4>
+    <ol>
+      <li><b>Lập danh sách</b> (khung mẫu) các phần tử của tổng thể và đánh số từ 1 đến N.</li>
+      <li><b>Xác định k</b> = kích thước tổng thể / kích thước mẫu.<br><span class="formula">k = N / n</span><br>Ví dụ: lấy 50 phần tử trong tổng thể 500 thì k = 500/50 = 10.</li>
+      <li><b>Xác định phần tử đầu tiên</b>, theo 2 cách: (a) lấy ngẫu nhiên trong toàn bộ tổng thể; (b) lấy ngẫu nhiên trong <b>k đơn vị đầu tiên</b>.</li>
+      <li><b>Chọn các phần tử tiếp theo</b>: r, r + k, r + 2k, r + 3k… cho đến khi đủ n phần tử.</li>
+    </ol>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide</span>Chọn mẫu 25 phần tử từ tập hợp 100 phần tử, nên <b>k = 100/25 = 4</b>. Chọn ngẫu nhiên một phần tử trong 4 phần tử đầu, giả sử được phần tử <b>thứ 3</b>. Mẫu gồm các phần tử <b>3, 7, 11, 15, 19, 23…, 99</b>.
+      <div class="sysgrid" id="sysgrid" aria-label="Lưới 100 phần tử, các phần tử được chọn tô màu"></div>
+    </div>
+    <h4>3. Ưu điểm và nhược điểm</h4>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul>
+        <li><b>Tính đại diện tốt hơn</b> lấy mẫu ngẫu nhiên đơn thuần, vì mẫu trải đều trên toàn danh sách. <span class="chip slide">Slide</span></li>
+        <li><span class="chip add">Bổ sung</span> Dễ thực hiện, chỉ cần một lần chọn ngẫu nhiên; dễ kiểm tra, ít nhầm lẫn.</li>
+        <li><span class="chip add">Bổ sung</span> Áp dụng được cả khi phần tử xuất hiện tuần tự (khách vào cửa hàng: cứ người thứ 10 thì phỏng vấn).</li>
+      </ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul>
+        <li>Khi danh sách mang <b>tính tuần hoàn</b> mà chu kỳ đúng bằng khoảng cách lấy mẫu thì <b>mẫu mất tính đại diện</b>. <span class="chip slide">Slide</span></li>
+        <li><span class="chip add">Bổ sung</span> Ví dụ: danh sách doanh thu theo ngày, k = 7, sẽ chỉ chọn toàn các ngày Chủ nhật.</li>
+        <li><span class="chip add">Bổ sung</span> Vẫn cần có danh sách tổng thể.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 22 -->
+<section class="q" id="cau-22" data-ch="6" data-short="Lấy mẫu ngẫu nhiên phân tầng">
+  <div class="q-head"><span class="q-num">Câu 22</span><h3>Mô tả phương pháp Lấy mẫu ngẫu nhiên có phân tầng. Giải thích mục đích của việc phân tầng và tại sao phương pháp này lại đảm bảo tính đại diện hơn.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Mô tả:</b> chia tổng thể thành nhiều <b>tầng</b> (lớp), mỗi tầng gồm các phần tử có đặc trưng giống nhau; trong từng tầng chọn ngẫu nhiên đơn thuần hoặc có hệ thống.</li>
+    <li><b>Mục đích:</b> bảo đảm mọi nhóm quan trọng đều có mặt trong mẫu; giảm sai số; so sánh được giữa các nhóm.</li>
+    <li><b>Đại diện hơn vì:</b> trong tầng đồng nhất (sai số nhỏ), giữa các tầng khác biệt nhưng tầng nào cũng được chọn, nên cơ cấu mẫu giống cơ cấu tổng thể.</li>
+    <li><b>Nhược:</b> cần thông tin đầy đủ về tổng thể; tổng thể phải gồm các nhóm có đặc tính riêng biệt.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Mô tả phương pháp <span class="chip slide">Slide</span></h4>
+    <p>Lấy mẫu bằng cách <b>chia tổng thể nghiên cứu thành nhiều tầng (lớp)</b>. <b>Mỗi tầng chứa các phần tử có đặc trưng giống nhau.</b> Trong từng tầng dùng phương pháp <b>ngẫu nhiên đơn thuần</b> hoặc <b>có hệ thống</b> để chọn phần tử vào mẫu.</p>
+    <p><b>Các bước:</b> (1) chọn tiêu thức phân tầng (học lực, thu nhập, khu vực…); (2) chia tổng thể thành các tầng không trùng lặp; (3) phân bổ số phần tử mẫu cho mỗi tầng; (4) chọn ngẫu nhiên trong từng tầng; (5) gộp lại thành mẫu.</p>
+    <div class="ex box"><span class="lbl">Ví dụ trong slide (thêm số liệu minh họa)</span>Nghiên cứu kết quả học tập của sinh viên năm hai. Chia thành 3 tầng: <b>khá giỏi</b>, <b>trung bình</b>, <b>yếu kém</b>, rồi chọn ngẫu nhiên một số sinh viên trong mỗi tầng.
+      <div class="tbl-wrap"><table>
+        <tr><th>Tầng</th><th>Số SV trong tổng thể</th><th>Tỷ trọng</th><th>Số SV chọn vào mẫu (n = 100)</th></tr>
+        <tr><td>Khá giỏi</td><td>300</td><td>30%</td><td>30</td></tr>
+        <tr><td>Trung bình</td><td>500</td><td>50%</td><td>50</td></tr>
+        <tr><td>Yếu kém</td><td>200</td><td>20%</td><td>20</td></tr>
+      </table></div>
+      <i>Đây là cách phân bổ theo tỷ lệ (proportional) <span class="chip add">Bổ sung</span>.</i>
+    </div>
+    <h4>2. Mục đích của việc phân tầng</h4>
+    <ul>
+      <li><b>Bảo đảm mọi nhóm</b> quan trọng trong tổng thể <b>đều có mặt</b> trong mẫu. Lấy ngẫu nhiên đơn thuần có thể, do tình cờ, không chọn được sinh viên yếu kém nào.</li>
+      <li><b>Giảm sai số lấy mẫu</b> với cùng kích thước mẫu, tức tăng độ chính xác.</li>
+      <li><b>So sánh được giữa các tầng</b> (kết quả của SV giỏi so với SV yếu).</li>
+    </ul>
+    <h4>3. Vì sao đảm bảo tính đại diện hơn?</h4>
+    <ul>
+      <li><b>Trong mỗi tầng, các phần tử đồng nhất</b>, nên chỉ cần ít phần tử cũng đại diện tốt cho tầng đó (sai số trong tầng nhỏ).</li>
+      <li><b>Mỗi tầng đều được chọn</b> theo đúng tỷ trọng, nên <b>cơ cấu của mẫu giống cơ cấu của tổng thể</b>.</li>
+      <li>Vì vậy phương pháp này <b>hiệu quả hơn</b> lấy mẫu ngẫu nhiên đơn thuần hoặc có hệ thống. <span class="chip slide">Slide</span></li>
+    </ul>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul><li>Hiệu quả hơn ngẫu nhiên đơn thuần hoặc có hệ thống.</li><li>Mẫu rút ra đảm bảo tính đại diện hơn.</li></ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul><li>Phải có <b>thông tin đầy đủ về tổng thể</b> để phân tầng.</li><li>Tổng thể phải gồm <b>nhiều nhóm phần tử có đặc tính riêng biệt</b>.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 23 -->
+<section class="q" id="cau-23" data-ch="6" data-short="Lấy mẫu theo cụm">
+  <div class="q-head"><span class="q-num">Câu 23</span><h3>Trình bày khái niệm và cách thức tiến hành của phương pháp Lấy mẫu theo cụm. Nêu ưu điểm nổi bật giúp phương pháp này có chi phí thấp hơn so với lấy mẫu ngẫu nhiên đơn giản.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> chọn ngẫu nhiên một số <b>cụm (nhóm)</b> của tổng thể để nghiên cứu (lấy mẫu một giai đoạn).</li>
+    <li><b>Cách làm:</b> (1) xác định số cụm; (2) chọn một số cụm (ngẫu nhiên đơn giản, có hệ thống hoặc phán đoán); (3) điều tra theo danh sách cụm được chọn.</li>
+    <li><b>Ưu điểm về chi phí:</b> không cần lập danh sách toàn bộ tổng thể; điều tra tập trung trong vài cụm nên giảm chi phí đi lại và tổ chức.</li>
+    <li><b>Nhược:</b> sai số có thể tăng nếu phần tử trong cụm có đặc trưng quá riêng biệt.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Lấy mẫu theo cụm (nhóm)</b> là phương pháp <b>chọn ngẫu nhiên một số cụm (nhóm)</b> của tổng thể để tiến hành nghiên cứu. Đơn vị được chọn là <b>cả cụm</b>, không phải từng phần tử riêng lẻ. Đây còn gọi là <b>lấy mẫu một giai đoạn</b>.</p>
+    <h4>2. Cách thức tiến hành</h4>
+    <ol>
+      <li><b>Xác định số cụm (nhóm)</b> của tổng thể, ví dụ các lớp học, khu phố, chung cư, chi nhánh.</li>
+      <li><b>Chọn một số cụm</b> theo phương pháp ngẫu nhiên đơn giản, có hệ thống, hoặc có chủ đích (phán đoán).</li>
+      <li><b>Điều tra theo danh sách cụm</b> được chọn, tức điều tra các phần tử trong cụm.</li>
+    </ol>
+    <div class="ex box"><span class="lbl">Ví dụ <span class="chip add">Bổ sung</span></span>Khảo sát thói quen mua sắm online của sinh viên một trường có 80 lớp. Thay vì lập danh sách 4.000 sinh viên và chọn ngẫu nhiên (mỗi người một nơi), chọn ngẫu nhiên <b>8 lớp</b> rồi khảo sát <b>toàn bộ sinh viên</b> của 8 lớp đó.</div>
+    <h4>3. Vì sao chi phí thấp hơn lấy mẫu ngẫu nhiên đơn giản?</h4>
+    <ul>
+      <li><b>Không cần thiết lập danh sách của toàn bộ tổng thể</b>, chỉ cần danh sách các cụm. Lập khung mẫu đầy đủ thường rất tốn kém hoặc không làm được. <span class="chip slide">Slide</span></li>
+      <li><b>Phần tử tập trung về địa lý</b>: phỏng vấn viên chỉ cần đến vài địa điểm, nên giảm mạnh chi phí đi lại, thời gian và giám sát. Ngẫu nhiên đơn giản thì phần tử nằm rải rác khắp nơi.</li>
+      <li>Do đó chi phí <b>thấp hơn lấy ngẫu nhiên đơn giản hay lấy mẫu phân tầng</b>. <span class="chip slide">Slide</span></li>
+    </ul>
+    <h4>4. Nhược điểm</h4>
+    <p><b>Sai số lấy mẫu có thể tăng</b> nếu các cụm bao gồm những phần tử có đặc trưng quá riêng biệt, tức cụm này khác hẳn cụm kia nên vài cụm được chọn không đại diện cho tổng thể.</p>
+    <div class="addbox box"><span class="lbl">Bổ sung: phân biệt Cụm và Phân tầng (hay hỏi)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th></th><th>Phân tầng</th><th>Theo cụm</th></tr>
+        <tr><td>Bên trong nhóm</td><td>Đồng nhất</td><td>Đa dạng (lý tưởng là một "tổng thể thu nhỏ")</td></tr>
+        <tr><td>Giữa các nhóm</td><td>Khác biệt</td><td>Giống nhau</td></tr>
+        <tr><td>Chọn nhóm nào?</td><td><b>Tất cả</b> các tầng, mỗi tầng chọn một số phần tử</td><td><b>Một số</b> cụm, điều tra toàn bộ cụm</td></tr>
+        <tr><td>Mục tiêu chính</td><td>Tăng độ chính xác</td><td>Giảm chi phí</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 24 -->
+<section class="q" id="cau-24" data-ch="6" data-short="Lấy mẫu nhiều giai đoạn">
+  <div class="q-head"><span class="q-num">Câu 24</span><h3>Phân tích cách thức tiến hành của phương pháp Lấy mẫu nhiều giai đoạn. Nêu một ví dụ về việc chia tổng thể thành các nhóm cấp độ khác nhau trong phương pháp này.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> lấy mẫu theo 2 hay nhiều bước.</li>
+    <li><b>Cách làm:</b> chia tổng thể thành nhóm lớn (cấp I) và chọn một số nhóm; chia nhóm được chọn thành nhóm cấp II và chọn tiếp… cho đến khi đơn vị lấy mẫu phù hợp quy mô điều tra.</li>
+    <li><b>Ví dụ:</b> thành phố có 18 quận, chọn 4 quận → mỗi quận chọn 3 phường → mỗi phường chọn 3 tổ → hộ gia đình.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip slide">Slide</span></h4>
+    <p><b>Lấy mẫu nhiều giai đoạn</b> là cách lấy mẫu <b>theo 2 hay nhiều bước</b>. Đây là sự mở rộng của lấy mẫu theo cụm: thay vì điều tra toàn bộ cụm được chọn, ta tiếp tục chia nhỏ và chọn mẫu bên trong cụm.</p>
+    <h4>2. Cách thức tiến hành</h4>
+    <ol>
+      <li><b>Chia tổng thể thành những nhóm lớn (cấp I)</b>, sau đó chọn một số nhóm cấp I.</li>
+      <li><b>Chia các nhóm cấp I được chọn thành các nhóm cấp II</b>, rồi chọn một số nhóm cấp II.</li>
+      <li>Quy trình <b>cứ tiếp tục</b> đến khi đơn vị lấy mẫu <b>phù hợp với quy mô của cuộc điều tra</b> thì dừng.</li>
+    </ol>
+    <p>Ở mỗi giai đoạn có thể chọn ngẫu nhiên hoặc không ngẫu nhiên.</p>
+    <h4>3. Ví dụ chia tổng thể thành các cấp <span class="chip slide">Slide</span></h4>
+    <div class="tree">
+      <div class="lv"><span class="tag">Tổng thể</span><div class="bar">Một thành phố chia làm <b>18 quận/huyện</b> (nhóm cấp I)</div></div>
+      <div class="lv"><span class="tag">Giai đoạn 1</span><div class="bar">Chọn <b>4 quận</b> (ngẫu nhiên hoặc không ngẫu nhiên)</div></div>
+      <div class="lv"><span class="tag">Giai đoạn 2</span><div class="bar">Chia 4 quận thành nhiều phường (cấp II), mỗi quận chọn <b>3 phường</b>, được 4 × 3 = <b>12 phường</b></div></div>
+      <div class="lv"><span class="tag">Giai đoạn 3</span><div class="bar">Mỗi phường chia thành nhiều tổ (cấp III), mỗi phường chọn <b>3 tổ</b>, được 12 × 3 = <b>36 tổ</b></div></div>
+      <div class="lv"><span class="tag">Giai đoạn 4</span><div class="bar">… tiếp tục đến khi phù hợp quy mô. Ví dụ mỗi tổ chọn 10 hộ, được <b>360 hộ gia đình</b> <span class="chip add">minh họa</span></div></div>
+    </div>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm <span class="chip add">Bổ sung</span></h5><ul><li>Phù hợp với tổng thể <b>lớn, phân tán</b> rộng về địa lý (điều tra cấp tỉnh, quốc gia).</li><li>Không cần danh sách toàn bộ tổng thể, chỉ cần danh sách ở từng cấp được chọn.</li><li>Tiết kiệm chi phí, linh hoạt.</li></ul></div>
+      <div class="card con"><h5>Nhược điểm <span class="chip add">Bổ sung</span></h5><ul><li>Sai số <b>cộng dồn qua nhiều giai đoạn</b>, nên độ chính xác kém hơn ngẫu nhiên đơn giản với cùng cỡ mẫu.</li><li>Thiết kế và tính toán phức tạp.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- Câu 25 -->
+<section class="q" id="cau-25" data-ch="6" data-short="Căn cứ chọn phương pháp lấy mẫu">
+  <div class="q-head"><span class="q-num">Câu 25</span><h3>Việc chọn phương pháp lấy mẫu (xác suất hay phi xác suất) phụ thuộc vào những yếu tố nào của cuộc nghiên cứu?</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li>Theo slide: <b>đối tượng nghiên cứu</b>, <b>nguồn tài chính</b>, <b>thời gian</b>, <b>khả năng chuyên môn</b> của nhà nghiên cứu.</li>
+    <li>Bổ sung: <b>mục tiêu nghiên cứu</b> (có cần suy rộng không), <b>có khung mẫu hay không</b>, <b>yêu cầu độ chính xác</b>, <b>đặc điểm tổng thể</b> (đồng nhất hay phân tán).</li>
+  </ul></div>
+  <div class="detail">
+    <p>Slide ghi: "Việc chọn phương pháp nào tùy thuộc vào <b>đối tượng nghiên cứu, nguồn tài chính, thời gian, khả năng chuyên môn của nhà nghiên cứu…</b>" <span class="chip slide">Slide</span></p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:22%">Yếu tố</th><th>Ảnh hưởng đến lựa chọn</th></tr>
+      <tr><td><b>1. Đối tượng nghiên cứu</b></td><td>Đối tượng dễ xác định, có danh sách (sinh viên, khách hàng thành viên) thì dùng được lấy mẫu xác suất. Đối tượng hiếm, khó tiếp cận (người dùng sản phẩm xa xỉ, nhóm đặc thù) thì thường dùng phi xác suất (tích lũy nhanh, phán đoán).</td></tr>
+      <tr><td><b>2. Nguồn tài chính</b></td><td>Lấy mẫu xác suất tốn kém hơn (lập khung mẫu, tiếp cận đúng người được chọn). Ngân sách hạn hẹp thì thường chọn phi xác suất.</td></tr>
+      <tr><td><b>3. Thời gian</b></td><td>Cần kết quả gấp thì phi xác suất (thuận tiện, định mức) nhanh hơn.</td></tr>
+      <tr><td><b>4. Khả năng chuyên môn</b></td><td>Lấy mẫu xác suất (phân tầng, nhiều giai đoạn) đòi hỏi kiến thức thống kê. Lấy mẫu phán đoán đòi hỏi hiểu biết sâu về lĩnh vực.</td></tr>
+      <tr><td><b>5. Mục tiêu nghiên cứu</b> <span class="chip add">Bổ sung</span></td><td>Nghiên cứu khám phá hoặc định tính thì phi xác suất là đủ. Nghiên cứu mô tả hoặc nhân quả cần <b>suy rộng cho tổng thể</b> và ước lượng sai số thì cần xác suất.</td></tr>
+      <tr><td><b>6. Có khung mẫu không</b> <span class="chip add">Bổ sung</span></td><td>Không có danh sách tổng thể thì khó lấy mẫu xác suất (trừ lấy mẫu theo cụm hoặc nhiều giai đoạn).</td></tr>
+      <tr><td><b>7. Yêu cầu độ chính xác</b> <span class="chip add">Bổ sung</span></td><td>Quyết định quan trọng, rủi ro cao (dự báo thị phần, định giá) thì cần lấy mẫu xác suất.</td></tr>
+      <tr><td><b>8. Đặc điểm tổng thể</b> <span class="chip add">Bổ sung</span></td><td>Tổng thể đồng nhất thì sai số do phi xác suất nhỏ. Tổng thể đa dạng thì nên dùng xác suất (phân tầng).</td></tr>
+    </table></div>
+    <div class="tip box"><span class="lbl">Tóm tắt nhanh</span>
+      <b>Chọn XÁC SUẤT khi:</b> cần suy rộng, cần đo sai số, có khung mẫu, đủ tiền và thời gian.<br>
+      <b>Chọn PHI XÁC SUẤT khi:</b> nghiên cứu khám phá hoặc thử nghiệm, không có khung mẫu, đối tượng khó tiếp cận, ngân sách và thời gian hạn chế.
+    </div>
+  </div>
+</section>
+
+<!-- Câu 26 -->
+<section class="q" id="cau-26" data-ch="6" data-short="Ý nghĩa của kích thước mẫu">
+  <div class="q-head"><span class="q-num">Câu 26</span><h3>Giải thích ý nghĩa của việc xác định kích thước mẫu (quy mô mẫu). Kích thước mẫu càng lớn thì độ tin cậy của dữ liệu và chi phí điều tra thay đổi như thế nào?</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Ý nghĩa:</b> kích thước mẫu quyết định <b>độ tin cậy</b> của dữ liệu và <b>chi phí</b> điều tra, nên phải cân đối giữa hai yếu tố này.</li>
+    <li><b>Mẫu càng lớn:</b> độ tin cậy càng cao (sai số lấy mẫu giảm), nhưng chi phí tăng (và nguy cơ sai số không do lấy mẫu tăng).</li>
+    <li>Bổ sung: công thức Cochran n = Z²·p(1−p)/e². Với 95% và e = 5% thì n ≈ 385.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Ý nghĩa của việc xác định kích thước mẫu <span class="chip slide">Slide</span></h4>
+    <p>Đây là <b>Bước 4</b> trong quy trình lấy mẫu. <b>Kích thước mẫu có quan hệ với độ tin cậy của dữ liệu và chi phí của cuộc điều tra.</b></p>
+    <ul>
+      <li><b>Mẫu quá nhỏ:</b> không đại diện, sai số lớn, kết luận thiếu tin cậy, có thể dẫn đến quyết định marketing sai.</li>
+      <li><b>Mẫu quá lớn:</b> lãng phí tiền và thời gian, khó kiểm soát chất lượng thu thập.</li>
+      <li>Xác định kích thước mẫu hợp lý giúp đạt <b>độ chính xác cần thiết với chi phí thấp nhất</b>.</li>
+    </ul>
+    <h4>2. Mẫu lớn hơn thì độ tin cậy và chi phí thay đổi thế nào?</h4>
+    <div class="tbl-wrap"><table>
+      <tr><th>Khi kích thước mẫu tăng</th><th>Thay đổi</th></tr>
+      <tr><td>Độ tin cậy của dữ liệu</td><td class="good">↑ Tăng (sai số do lấy mẫu giảm)</td></tr>
+      <tr><td>Chi phí điều tra</td><td class="bad">↑ Tăng theo (nhân lực, phiếu, thời gian, xử lý)</td></tr>
+      <tr><td>Sai số không do lấy mẫu</td><td class="bad">↑ Có nguy cơ tăng (khó kiểm soát)</td></tr>
+    </table></div>
+    <p><span class="chip add">Bổ sung</span> Độ tin cậy tăng <b>chậm dần</b>: sai số tỷ lệ với 1/√n, nên tăng mẫu từ 400 lên 1.600 (gấp 4 lần, chi phí gấp khoảng 4 lần) chỉ giảm sai số được một nửa (từ khoảng ±5% xuống ±2,5%). Vì vậy không nên tăng mẫu vô hạn.</p>
+    <h4>3. Cách xác định kích thước mẫu <span class="chip add">Bổ sung</span></h4>
+    <p><b>Công thức Cochran</b> (tổng thể lớn, ước lượng tỷ lệ):</p>
+    <div class="formula">n = Z² · p(1 − p) / e²</div>
+    <ul>
+      <li>Z: giá trị ứng với độ tin cậy (95% thì Z = 1,96).</li>
+      <li>p: tỷ lệ ước tính. Chưa biết thì lấy p = 0,5 để cỡ mẫu lớn nhất, an toàn nhất.</li>
+      <li>e: sai số cho phép (ví dụ 5% = 0,05).</li>
+    </ul>
+    <div class="ex box"><span class="lbl">Ví dụ</span>n = 1,96² × 0,5 × 0,5 / 0,05² = 384,16, làm tròn lên <b>385 người</b>.<br>
+    Nếu tổng thể nhỏ (N = 1.000) thì hiệu chỉnh: n' = n / (1 + (n − 1)/N) ≈ <b>278 người</b>.<br>
+    <b>Công thức Slovin</b> (đơn giản, hay dùng trong khóa luận): n = N / (1 + N·e²). Với N = 1.000, e = 5% thì n ≈ <b>286</b>.</div>
+    <p><b>Kinh nghiệm thực tế:</b> với phân tích nhân tố khám phá (EFA), nhiều tài liệu (Hair và cộng sự) gợi ý cỡ mẫu tối thiểu gấp <b>5 lần số biến quan sát</b> (tốt hơn là 10 lần). Ví dụ bảng hỏi có 30 biến quan sát thì cần ít nhất 150 mẫu.</p>
+  </div>
+</section>
+
+<!-- Câu 27 -->
+<section class="q" id="cau-27" data-ch="6" data-short="Tích lũy nhanh vs phán đoán">
+  <div class="q-head"><span class="q-num">Câu 27</span><h3>Phân biệt sự khác nhau cơ bản giữa Lấy mẫu tích lũy nhanh và Lấy mẫu phán đoán về cách thức chọn đơn vị mẫu và khả năng suy rộng cho tổng thể.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Cách chọn:</b> tích lũy nhanh có đơn vị ban đầu chọn <b>theo xác suất</b>, đơn vị bổ sung <b>do đơn vị ban đầu giới thiệu</b>. Phán đoán thì <b>nhà nghiên cứu chủ quan chọn</b> những phần tử mình cho là đại diện.</li>
+    <li><b>Suy rộng:</b> tích lũy nhanh <b>vẫn suy rộng được</b> nhưng tiềm ẩn sai số lớn. Phán đoán chỉ phù hợp khi dấu hiệu đặc trưng đã rõ, độ đại diện phụ thuộc vào phán đoán đúng hay sai.</li>
+  </ul></div>
+  <div class="detail">
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:20%">Tiêu chí</th><th>Lấy mẫu tích lũy nhanh (quả bóng tuyết)</th><th>Lấy mẫu phán đoán</th></tr>
+      <tr><td>Khái niệm <span class="chip slide">Slide</span></td><td>Đơn vị ban đầu chọn theo xác suất; đơn vị bổ sung chọn <b>dựa vào các đơn vị ban đầu</b>.</td><td>Nhà nghiên cứu "phán đoán" rằng phần tử được chọn <b>đại diện cho tổng thể</b> theo một tiêu chuẩn nào đó.</td></tr>
+      <tr><td><b>Cách chọn đơn vị mẫu</b></td><td>Hai giai đoạn: (1) chọn <b>ngẫu nhiên</b> một số đơn vị ban đầu; (2) các đơn vị này <b>giới thiệu</b> thêm đơn vị khác, mẫu lớn dần như quả bóng tuyết lăn.</td><td>Một lần, <b>do nhà nghiên cứu quyết định</b> dựa trên kinh nghiệm và tiêu chuẩn đặt ra. Không có yếu tố ngẫu nhiên.</td></tr>
+      <tr><td>Ai quyết định phần tử vào mẫu?</td><td>Một phần do ngẫu nhiên, phần lớn do <b>người được hỏi giới thiệu</b>.</td><td>Hoàn toàn do <b>nhà nghiên cứu</b>.</td></tr>
+      <tr><td><b>Khả năng suy rộng</b></td><td><b>Có thể suy rộng</b> cho tổng thể nhưng <b>tiềm ẩn sai số lớn</b>, vì người được giới thiệu thường giống người giới thiệu.</td><td>Hạn chế. Chỉ đúng khi phán đoán của nhà nghiên cứu chính xác và dấu hiệu đặc trưng đã rõ; <b>không ước lượng được sai số</b>.</td></tr>
+      <tr><td>Phạm vi áp dụng</td><td>Nghiên cứu chuyên biệt khi <b>phần tử mẫu rất khó xác định</b> (nhóm hiếm, nhóm kín).</td><td>Khi <b>dấu hiệu đặc trưng</b> của phần tử cần nghiên cứu đã <b>khá rõ ràng</b>.</td></tr>
+      <tr><td>Ví dụ <span class="chip slide">Slide</span></td><td>Chọn ngẫu nhiên 10 trong 300 VĐV bóng chuyền, mỗi người giới thiệu thêm 2 VĐV.</td><td>Chọn 3 nhóm nhân viên bán hàng đại diện 3 cấp chuyên môn cao, trung, thấp.</td></tr>
+    </table></div>
+    <div class="tip box"><span class="lbl">Mẹo nhớ</span><b>Tích lũy nhanh</b>: "người này dẫn người kia" (mẫu tự lớn lên). <b>Phán đoán</b>: "tôi chọn vì tôi tin họ tiêu biểu" (chuyên gia chọn).</div>
+  </div>
+</section>
+
+<!-- Câu 28 -->
+<section class="q" id="cau-28" data-ch="6" data-short="Phân tích quy trình lấy mẫu">
+  <div class="q-head"><span class="q-num">Câu 28</span><h3>Nêu và phân tích quy trình lấy mẫu.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li>5 bước: xác định tổng thể → xác định cấu trúc (khung) tổng thể → chọn phương pháp lấy mẫu → xác định kích thước mẫu → xác định các phần tử mẫu.</li>
+    <li>Mỗi bước phân tích: <b>nội dung, ý nghĩa, lưu ý / sai lầm thường gặp</b>; liên hệ với sai số nghiên cứu.</li>
+  </ul></div>
+  <div class="detail">
+    <p class="see">Khái niệm và ví dụ cơ bản xem <a href="#cau-17">Câu 17</a>. Dưới đây là phần <b>phân tích</b>.</p>
+    <div class="flow c6">
+      <div class="st"><b>1</b>Xác định tổng thể</div>
+      <div class="st"><b>2</b>Thiết lập khung tổng thể</div>
+      <div class="st"><b>3</b>Chọn phương pháp</div>
+      <div class="st"><b>4</b>Xác định kích thước</div>
+      <div class="st"><b>5</b>Chọn phần tử mẫu</div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:18%">Bước</th><th>Nội dung <span class="chip slide">Slide</span></th><th>Phân tích: ý nghĩa và lưu ý</th></tr>
+      <tr><td><b>1. Xác định tổng thể</b></td><td>Tập hợp các phần tử cần nghiên cứu về các đặc trưng nào đó (lô sản phẩm, tập hợp dân cư, một vùng…).</td><td>Phải xác định rõ <b>phần tử, đơn vị, phạm vi, thời gian</b>. Ví dụ "người tiêu dùng" là quá chung; nên viết "nữ 18–35 tuổi, sống ở Hà Nội, mua mỹ phẩm online trong 6 tháng qua". Xác định sai tổng thể thì toàn bộ kết quả sai đối tượng.</td></tr>
+      <tr><td><b>2. Xác định cấu trúc (khung) tổng thể</b></td><td>Tổng thể gồm những phần tử nào; cơ cấu phân bố, tỷ trọng các phần tử.</td><td>Là cơ sở để chọn mẫu đúng cơ cấu (phân tầng, định mức). <span class="chip add">Bổ sung</span> Khung mẫu thiếu hoặc thừa phần tử sẽ gây sai số khung (ví dụ dùng danh bạ điện thoại bàn sẽ bỏ sót người chỉ dùng di động).</td></tr>
+      <tr><td><b>3. Chọn phương pháp lấy mẫu</b></td><td>Xác suất (ngẫu nhiên) hoặc phi xác suất; tùy đối tượng, tài chính, thời gian, chuyên môn.</td><td>Quyết định <b>khả năng suy rộng</b> và <b>đo được sai số</b> hay không. Cần suy rộng thì dùng xác suất; khám phá hoặc thử nghiệm thì phi xác suất (xem <a href="#cau-25">Câu 25</a>).</td></tr>
+      <tr><td><b>4. Xác định kích thước mẫu</b></td><td>Kích thước mẫu liên quan đến độ tin cậy và chi phí: mẫu càng lớn thì độ tin cậy càng cao, chi phí càng tăng.</td><td>Cân đối độ chính xác và ngân sách. Có thể dùng công thức (Cochran, Slovin) hoặc kinh nghiệm (gấp 5–10 lần số biến). Xem <a href="#cau-26">Câu 26</a>.</td></tr>
+      <tr><td><b>5. Xác định các phần tử của mẫu</b></td><td>Mẫu gồm những phần tử nào; phân bố của chúng (địa chỉ, địa bàn cụ thể).</td><td>Biến kế hoạch thành danh sách cụ thể để triển khai thực địa. Ví dụ dịch vụ y tế TP.HCM: 5.000 nội thành, 3.000 ngoại thành; 50% nam – 50% nữ; 50% sinh viên – 50% cán bộ.</td></tr>
+    </table></div>
+    <div class="tip box"><span class="lbl">Liên hệ sai số khi phân tích</span>Làm tốt bước 1–3 thì giảm <b>sai số do lấy mẫu</b> (mẫu đại diện). Bước 4 cân bằng giữa sai số do lấy mẫu và <b>sai số không do lấy mẫu</b> (xem <a href="#cau-18">Câu 18</a>). Các bước liên kết chặt chẽ: sai ở bước trước kéo theo sai ở bước sau.</div>
+  </div>
+</section>
+
+<!-- Câu 29 -->
+<section class="q" id="cau-29" data-ch="6" data-short="Lấy mẫu phi xác suất: khái niệm & các phương pháp">
+  <div class="q-head"><span class="q-num">Câu 29</span><h3>Lấy mẫu phi xác suất là gì? Có những phương pháp lấy mẫu phi xác suất nào? Phân tích.</h3></div>
+  <div class="key"><span class="lbl">✔ Dàn ý trả lời</span><ul>
+    <li><b>Khái niệm:</b> các phần tử được chọn <b>không theo nguyên tắc ngẫu nhiên</b> mà dựa trên sự thuận tiện hoặc phán đoán của nhà nghiên cứu; không biết xác suất được chọn của mỗi phần tử.</li>
+    <li><b>Phương pháp:</b> thuận tiện; tích lũy nhanh; phán đoán (theo slide); định mức (bổ sung).</li>
+    <li><b>Phân tích:</b> ưu là nhanh, rẻ, không cần khung mẫu; nhược là hạn chế suy rộng, không ước lượng được sai số.</li>
+  </ul></div>
+  <div class="detail">
+    <h4>1. Khái niệm <span class="chip add">Bổ sung</span></h4>
+    <p><b>Lấy mẫu phi xác suất</b> là phương pháp chọn mẫu trong đó các phần tử của tổng thể <b>không có cơ hội như nhau</b> để được chọn, và <b>không biết trước xác suất</b> được chọn của mỗi phần tử. Việc chọn dựa vào <b>sự thuận tiện</b> hoặc <b>đánh giá chủ quan</b> của nhà nghiên cứu.</p>
+    <p>Đối lập với <b>lấy mẫu xác suất</b>, nơi mọi phần tử đều có cơ hội được chọn biết trước (ngẫu nhiên đơn thuần: mọi phần tử có cơ hội như nhau xuất hiện trong mẫu).</p>
+
+    <h4>2. Các phương pháp và phân tích</h4>
+    <h5>a. Lấy mẫu thuận tiện <span class="chip slide">Slide</span></h5>
+    <ul>
+      <li><b>Khái niệm:</b> chỉ tính đến việc "thuận tiện" (dễ tiếp cận), không chú ý tính đại diện.</li>
+      <li><b>Ví dụ:</b> lấy 20 hộ gia đình gần nơi nghiên cứu để khảo sát thử bảng hỏi.</li>
+      <li><b>Phạm vi:</b> không dùng để suy rộng; dùng cho điều tra thử, khảo sát sơ bộ.</li>
+      <li><b>Phân tích:</b> nhanh, rẻ nhất, nhưng thiên lệch cao nhất.</li>
+    </ul>
+    <h5>b. Lấy mẫu tích lũy nhanh (quả bóng tuyết) <span class="chip slide">Slide</span></h5>
+    <ul>
+      <li><b>Khái niệm:</b> đơn vị ban đầu chọn theo xác suất, đơn vị bổ sung chọn dựa vào các đơn vị ban đầu.</li>
+      <li><b>Ví dụ:</b> chọn ngẫu nhiên 10 trong 300 VĐV bóng chuyền, mỗi người giới thiệu thêm 2 VĐV.</li>
+      <li><b>Phạm vi:</b> nghiên cứu chuyên biệt, phần tử rất khó xác định; suy rộng được nhưng sai số lớn.</li>
+      <li><b>Phân tích:</b> tiếp cận được nhóm hiếm hoặc nhóm kín, nhưng mẫu dễ "đồng dạng" vì người quen giới thiệu người quen.</li>
+    </ul>
+    <h5>c. Lấy mẫu phán đoán <span class="chip slide">Slide</span></h5>
+    <ul>
+      <li><b>Khái niệm:</b> nhà nghiên cứu phán đoán phần tử được chọn đại diện cho tổng thể theo một tiêu chuẩn nào đó.</li>
+      <li><b>Ví dụ:</b> chọn 3 nhóm nhân viên bán hàng đại diện 3 cấp chuyên môn.</li>
+      <li><b>Phạm vi:</b> khi dấu hiệu đặc trưng của phần tử đã khá rõ ràng.</li>
+      <li><b>Phân tích:</b> tận dụng chuyên môn, chọn đúng người có thông tin; nhưng chất lượng mẫu phụ thuộc hoàn toàn vào phán đoán.</li>
+    </ul>
+    <h5>d. Lấy mẫu định mức (hạn ngạch) <span class="chip add">Bổ sung</span></h5>
+    <ul>
+      <li><b>Khái niệm:</b> chia tổng thể theo các đặc điểm kiểm soát (giới tính, tuổi, thu nhập…), xác định <b>chỉ tiêu (quota)</b> số lượng cho từng nhóm theo tỷ lệ trong tổng thể, rồi chọn thuận tiện hoặc phán đoán trong mỗi nhóm cho đủ chỉ tiêu.</li>
+      <li><b>Ví dụ:</b> tổng thể có 60% nữ, 40% nam, mẫu 200 người thì phỏng vấn đủ 120 nữ và 80 nam.</li>
+      <li><b>Phân tích:</b> cơ cấu mẫu giống tổng thể ở các đặc điểm kiểm soát; rất phổ biến trong nghiên cứu thị trường thương mại. Nhưng trong mỗi nhóm vẫn chọn không ngẫu nhiên nên vẫn có thiên lệch.</li>
+    </ul>
+
+    <h4>3. Đánh giá chung</h4>
+    <div class="two">
+      <div class="card pro"><h5>Ưu điểm</h5><ul><li>Nhanh, chi phí thấp, dễ thực hiện.</li><li>Không cần khung mẫu (danh sách tổng thể).</li><li>Phù hợp nghiên cứu khám phá, định tính, thử nghiệm bảng hỏi, đối tượng khó tiếp cận.</li></ul></div>
+      <div class="card con"><h5>Nhược điểm</h5><ul><li>Tính đại diện không được đảm bảo.</li><li>Không ước lượng được sai số lấy mẫu bằng thống kê.</li><li>Hạn chế khi suy rộng cho tổng thể; dễ thiên lệch chủ quan.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h4 style="margin:0 0 8px">Nguồn tham khảo</h4>
+  <div class="sources">
+    <p><b>Nguồn chính:</b> Slide bài giảng <i>"NC Marketing FINAL 12.8.25"</i>, Chương 5 (Đo lường &amp; thiết kế bảng hỏi) và Chương 6 (Chọn mẫu nghiên cứu).</p>
+    <p><b>Nguồn bổ sung:</b> Malhotra, N.K. <i>Marketing Research: An Applied Orientation</i>, các chương về thang đo và chọn mẫu (<a href="https://www.slideshare.net/slideshow/malhotra09-basic/44405185" target="_blank" rel="noopener">slide tóm tắt</a>);
+    <a href="https://www.surveymonkey.com/learn/market-research/nonprobability-sampling/" target="_blank" rel="noopener">SurveyMonkey: Nonprobability sampling</a>;
+    <a href="https://www.surveymonkey.com/market-research/resources/types-of-sampling" target="_blank" rel="noopener">SurveyMonkey: Types of sampling</a>;
+    <a href="https://fiveable.me/marketing/key-terms/snowball-sampling" target="_blank" rel="noopener">Fiveable: Snowball sampling</a>;
+    <a href="https://www.statisticshowto.com/probability-and-statistics/find-sample-size/" target="_blank" rel="noopener">Statistics How To: Sample size &amp; Cochran's formula</a>;
+    <a href="https://www.journalmetrics.org/cochran-formula-calculator" target="_blank" rel="noopener">Cochran's Formula Calculator</a>;
+    <a href="https://en.wikipedia.org/wiki/Level_of_measurement" target="_blank" rel="noopener">Wikipedia: Level of measurement</a>.</p>
+  </div>
+</footer>
+</main>
+</div>
+
+<button id="toTop" type="button" aria-label="Lên đầu trang">↑</button>
+
+<script>
+(function(){
+  const sections=[...document.querySelectorAll('section.q')];
+  const toc5=document.getElementById('toc5'), toc6=document.getElementById('toc6');
+  const tbCur=document.getElementById('tbCur');
+
+  // Chuẩn bị bảng để hiển thị dạng thẻ trên mobile
+  document.querySelectorAll('.q table').forEach(tbl=>{
+    if(tbl.classList.contains('keep-table')) return;
+    const rows=[...tbl.rows], head=rows[0];
+    if(!head||[...head.cells].some(c=>c.tagName!=='TH')) return;
+    head.classList.add('head-row');
+    const labels=[...head.cells].map(th=>{
+      const c=th.cloneNode(true); c.querySelectorAll('.chip').forEach(x=>x.remove());
+      return c.textContent.replace(/\s+/g,' ').trim();
+    });
+    const body=rows.slice(1);
+    // ô gộp nhiều dòng (rowspan): sao chép xuống các dòng bên dưới
+    body.forEach((tr,ri)=>{
+      [...tr.cells].forEach((td,ci)=>{
+        for(let k=1;k<td.rowSpan;k++){
+          const t=body[ri+k]; if(!t) break;
+          const cl=td.cloneNode(true); cl.removeAttribute('rowspan'); cl.classList.add('rs-clone');
+          t.insertBefore(cl,t.cells[ci]||null);
+        }
+      });
+    });
+    // nếu cột đầu là cột gộp nhóm thì dùng làm nhãn nhóm, cột thứ hai làm tiêu đề thẻ
+    const grouped=body.some(tr=>tr.cells[0]&&tr.cells[0].rowSpan>1);
+    body.forEach(tr=>[...tr.cells].forEach((td,i)=>{
+      td.dataset.label=labels[i]||'';
+      if(grouped&&i===0) td.classList.add('row-group');
+      if(i===(grouped?1:0)) td.classList.add('row-title');
+    }));
+    tbl.classList.add('cards');
+  });
+  const links={};
+  sections.forEach(s=>{
+    const n=s.id.split('-')[1];
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+s.id; a.dataset.ch=s.dataset.ch;
+    a.innerHTML='<span class="n">'+n+'</span><span>'+s.dataset.short.replace(/&/g,'&amp;')+'</span>';
+    li.dataset.search=norm(n+' '+s.dataset.short+' '+s.querySelector('h3').textContent);
+    li.appendChild(a);
+    (s.dataset.ch==='5'?toc5:toc6).appendChild(li);
+    links[s.id]=a;
+    a.addEventListener('click',()=>closeDrawer());
+  });
+
+  // ngăn kéo mục lục (mobile)
+  const side=document.getElementById('sidebar'), backdrop=document.getElementById('backdrop'),
+        menuBtn=document.getElementById('menuBtn');
+  const isMobile=()=>window.matchMedia('(max-width:980px)').matches;
+  function openDrawer(focusSearch){
+    side.classList.add('open'); backdrop.classList.add('show');
+    document.body.classList.add('drawer-open'); menuBtn.setAttribute('aria-expanded','true');
+    if(focusSearch){ input.focus({preventScroll:true}); input.select(); }
+    else { const act=side.querySelector('.toc a.active'); if(act) revealInSide(act); }
+  }
+  function closeDrawer(){
+    side.classList.remove('open'); backdrop.classList.remove('show');
+    document.body.classList.remove('drawer-open'); menuBtn.setAttribute('aria-expanded','false');
+    if(document.activeElement===input) input.blur();
+  }
+  menuBtn.addEventListener('click',()=>side.classList.contains('open')?closeDrawer():openDrawer(false));
+  document.getElementById('searchBtn').addEventListener('click',()=>openDrawer(true));
+  document.getElementById('sideClose').addEventListener('click',closeDrawer);
+  backdrop.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+  window.addEventListener('resize',()=>{ if(!isMobile()) closeDrawer(); });
+
+  // cuộn danh sách mục lục để thấy mục đang chọn (không làm cuộn trang)
+  function revealInSide(a){
+    const top=a.offsetTop, h=a.offsetHeight, head=side.querySelector('.side-head');
+    const pad=(head&&isMobile()?head.offsetHeight:0)+12;
+    if(top-pad<side.scrollTop) side.scrollTop=top-pad;
+    else if(top+h>side.scrollTop+side.clientHeight-12) side.scrollTop=top+h-side.clientHeight+12;
+  }
+
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');}
+
+  // search
+  const input=document.getElementById('tocSearch'), empty=document.getElementById('tocEmpty');
+  input.addEventListener('input',()=>{
+    const q=norm(input.value.trim()); let shown=0;
+    document.querySelectorAll('.toc li').forEach(li=>{
+      const ok=!q||li.dataset.search.includes(q);
+      li.classList.toggle('hidden',!ok); if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+    document.querySelectorAll('.toc-group').forEach(g=>{
+      g.style.display=g.querySelector('li:not(.hidden)')?'':'none';
+    });
+  });
+  // Enter: nhảy tới kết quả đầu tiên
+  input.addEventListener('keydown',e=>{
+    if(e.key!=='Enter') return;
+    const first=side.querySelector('.toc li:not(.hidden) a');
+    if(first){
+      e.preventDefault(); closeDrawer();
+      const id=first.getAttribute('href');
+      history.replaceState(null,'',id);
+      document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+
+  // scroll spy
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        Object.values(links).forEach(l=>l.classList.remove('active'));
+        const a=links[e.target.id]; a.classList.add('active');
+        if(!isMobile()||side.classList.contains('open')) revealInSide(a);
+        tbCur.textContent='Câu '+e.target.id.split('-')[1]+' · '+e.target.dataset.short;
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  sections.forEach(s=>obs.observe(s));
+
+  // progress + to top
+  const prog=document.getElementById('progress'), top=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.width=(p*100)+'%'; top.classList.toggle('show',h.scrollTop>600);
+  },{passive:true});
+  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // quick mode
+  const qb=document.getElementById('quickBtn');
+  qb.addEventListener('click',()=>{
+    const on=document.body.classList.toggle('quick');
+    qb.classList.toggle('on',on);
+    qb.textContent=on?'📖 Xem đầy đủ câu trả lời':'⚡ Chế độ ôn nhanh: chỉ xem dàn ý';
+  });
+
+
+  // systematic sampling grid (k=4, start=3)
+  const g=document.getElementById('sysgrid');
+  if(g){for(let i=1;i<=100;i++){const s=document.createElement('span');s.textContent=i;if((i-3)%4===0&&i>=3)s.className='pick';g.appendChild(s);}}
+})();
+</script>
+</body>
+</html>
